@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "module": "terrain",
+  "name": "Ridge range",
+  "source": {"type":"noise","rows":22,"cols":44,"seed":21,"scale":0.4,"octaves":4,"ridged":true,"falloff":0.15},
+  "relief": 0.5,
+  "scanRow": 8,
+  "labelScale": 1000,
+  "decimals": 0,
+  "markers": {"auto":2,"label":"RG-{letter} {value}"}
+}

@@ -1,0 +1,1442 @@
+# Synthetic sample data for the Holo Scan demo. Invented values, not real records.
+month,region,product_line,units,revenue,margin_pct,returns
+2023-01,North Coast,Outdoor Gear,325,$22496.23,34.7,10
+2023-01,North Coast,Home Goods,660,$29030.06,43.8,23
+2023-01,North Coast,Fitness,803,$44333.33,41.9,39
+2023-01,North Coast,Electronics,232,$47789.80,23.4,22
+2023-01,Harbor,Outdoor Gear,259,$17194.38,34.8,3
+2023-01,Harbor,Home Goods,596,$24673.67,41.7,11
+2023-01,Harbor,Fitness,742,$40406.53,38.7,25
+2023-01,Harbor,Electronics,194,$39994.55,22.0,8
+2023-01,Summit,Outdoor Gear,441,$29866.94,39.8,15
+2023-01,Summit,Home Goods,895,$38648.16,43.1,21
+2023-01,Summit,Fitness,1075,$57708.53,43.2,31
+2023-01,Summit,Electronics,329,$70161.19,26.7,38
+2023-01,Prairie,Outdoor Gear,212,$14608.61,41.8,8
+2023-01,Prairie,Home Goods,360,$14691.04,42.4,11
+2023-01,Prairie,Fitness,553,$28699.35,41.7,23
+2023-01,Prairie,Electronics,155,$32307.09,24.0,15
+2023-01,Lakeside,Outdoor Gear,216,$14073.09,38.0,10
+2023-01,Lakeside,Home Goods,582,$24882.37,45.9,12
+2023-01,Lakeside,Fitness,642,$36089.82,39.5,30
+2023-01,Lakeside,Electronics,175,$39321.21,20.7,15
+2023-01,Mesa,Outdoor Gear,227,$15595.41,39.1,7
+2023-01,Mesa,Home Goods,498,$21014.75,45.1,22
+2023-01,Mesa,Fitness,590,$32783.35,38.8,32
+2023-01,Mesa,Electronics,172,$35099.42,23.2,9
+2023-01,Pinecrest,Outdoor Gear,184,$12297.32,39.1,6
+2023-01,Pinecrest,Home Goods,438,$19530.51,44.0,14
+2023-01,Pinecrest,Fitness,432,$24679.77,43.1,22
+2023-01,Pinecrest,Electronics,164,$34462.60,24.9,10
+2023-01,Redrock,Outdoor Gear,257,$17504.53,37.5,6
+2023-01,Redrock,Home Goods,566,$24447.23,45.0,18
+2023-01,Redrock,Fitness,569,$31630.04,39.7,25
+2023-01,Redrock,Electronics,219,$44620.72,22.5,8
+2023-01,Bayview,Outdoor Gear,278,$18613.40,40.1,12
+2023-01,Bayview,Home Goods,669,$26107.75,43.6,21
+2023-01,Bayview,Fitness,691,$37800.18,42.7,26
+2023-01,Bayview,Electronics,224,$44302.86,23.1,13
+2023-01,Goldfield,Outdoor Gear,173,$11875.46,32.8,8
+2023-01,Goldfield,Home Goods,414,$17264.68,45.6,12
+2023-01,Goldfield,Fitness,438,$22606.63,37.1,13
+2023-01,Goldfield,Electronics,146,$30720.15,22.4,7
+2023-02,North Coast,Outdoor Gear,351,$25005.84,38.3,9
+2023-02,North Coast,Home Goods,617,$26719.03,43.2,30
+2023-02,North Coast,Fitness,759,$42902.03,39.1,20
+2023-02,North Coast,Electronics,196,$40739.98,19.3,10
+2023-02,Harbor,Outdoor Gear,275,$20002.31,39.8,8
+2023-02,Harbor,Home Goods,505,$22062.30,42.0,12
+2023-02,Harbor,Fitness,556,$32117.88,43.4,18
+2023-02,Harbor,Electronics,178,$38902.41,20.0,10
+2023-02,Summit,Outdoor Gear,453,$29390.19,43.1,22
+2023-02,Summit,Home Goods,900,$36230.85,46.0,19
+2023-02,Summit,Fitness,857,$46378.15,44.9,41
+2023-02,Summit,Electronics,316,$65701.27,25.7,14
+2023-02,Prairie,Outdoor Gear,234,$15989.86,39.5,5
+2023-02,Prairie,Home Goods,415,$17830.15,46.9,8
+2023-02,Prairie,Fitness,435,$23426.32,41.9,11
+2023-02,Prairie,Electronics,145,$30557.17,24.3,6
+2023-02,Lakeside,Outdoor Gear,264,$17476.40,38.7,8
+2023-02,Lakeside,Home Goods,490,$19961.00,43.8,6
+2023-02,Lakeside,Fitness,466,$25397.25,42.1,21
+2023-02,Lakeside,Electronics,182,$39621.73,20.3,15
+2023-02,Mesa,Outdoor Gear,228,$15235.63,37.6,8
+2023-02,Mesa,Home Goods,449,$18401.02,42.3,10
+2023-02,Mesa,Fitness,499,$26927.74,40.9,22
+2023-02,Mesa,Electronics,164,$34513.31,23.6,9
+2023-02,Pinecrest,Outdoor Gear,207,$15415.98,35.3,5
+2023-02,Pinecrest,Home Goods,405,$16482.64,45.7,9
+2023-02,Pinecrest,Fitness,352,$19716.07,37.7,12
+2023-02,Pinecrest,Electronics,134,$27836.96,24.0,9
+2023-02,Redrock,Outdoor Gear,307,$21455.66,40.9,20
+2023-02,Redrock,Home Goods,513,$21915.34,44.3,12
+2023-02,Redrock,Fitness,567,$32773.09,40.7,23
+2023-02,Redrock,Electronics,173,$37795.81,22.1,10
+2023-02,Bayview,Outdoor Gear,352,$23549.85,37.7,13
+2023-02,Bayview,Home Goods,542,$22937.48,44.1,15
+2023-02,Bayview,Fitness,610,$34541.18,39.0,20
+2023-02,Bayview,Electronics,199,$41577.36,24.0,7
+2023-02,Goldfield,Outdoor Gear,181,$12800.25,38.9,8
+2023-02,Goldfield,Home Goods,389,$16574.21,44.6,11
+2023-02,Goldfield,Fitness,357,$19893.82,40.2,14
+2023-02,Goldfield,Electronics,109,$22673.51,22.1,7
+2023-03,North Coast,Outdoor Gear,453,$29263.94,37.6,12
+2023-03,North Coast,Home Goods,771,$32247.99,44.3,21
+2023-03,North Coast,Fitness,553,$29600.97,37.4,16
+2023-03,North Coast,Electronics,254,$51389.43,17.2,16
+2023-03,Harbor,Outdoor Gear,422,$28416.07,38.0,9
+2023-03,Harbor,Home Goods,657,$27594.79,43.2,11
+2023-03,Harbor,Fitness,457,$26013.85,36.8,29
+2023-03,Harbor,Electronics,191,$41516.81,22.0,12
+2023-03,Summit,Outdoor Gear,704,$49220.53,38.7,16
+2023-03,Summit,Home Goods,1085,$46831.68,45.3,43
+2023-03,Summit,Fitness,746,$41541.72,40.5,24
+2023-03,Summit,Electronics,302,$65421.89,23.6,17
+2023-03,Prairie,Outdoor Gear,312,$21099.88,39.7,9
+2023-03,Prairie,Home Goods,503,$20204.80,43.3,10
+2023-03,Prairie,Fitness,367,$20343.73,39.7,8
+2023-03,Prairie,Electronics,145,$30790.47,26.6,10
+2023-03,Lakeside,Outdoor Gear,325,$22205.04,39.4,13
+2023-03,Lakeside,Home Goods,574,$24037.84,45.0,19
+2023-03,Lakeside,Fitness,447,$24516.72,41.1,33
+2023-03,Lakeside,Electronics,218,$46776.79,20.2,14
+2023-03,Mesa,Outdoor Gear,331,$22698.87,37.0,11
+2023-03,Mesa,Home Goods,527,$22105.71,43.3,14
+2023-03,Mesa,Fitness,393,$22451.78,40.8,8
+2023-03,Mesa,Electronics,155,$31555.11,23.6,10
+2023-03,Pinecrest,Outdoor Gear,276,$19480.85,36.3,4
+2023-03,Pinecrest,Home Goods,422,$18609.53,46.6,12
+2023-03,Pinecrest,Fitness,330,$18083.40,41.3,14
+2023-03,Pinecrest,Electronics,135,$28851.88,22.8,9
+2023-03,Redrock,Outdoor Gear,394,$26267.90,38.7,9
+2023-03,Redrock,Home Goods,558,$22412.93,44.1,14
+2023-03,Redrock,Fitness,449,$25945.52,41.9,14
+2023-03,Redrock,Electronics,199,$41478.16,17.4,13
+2023-03,Bayview,Outdoor Gear,402,$28169.01,40.9,12
+2023-03,Bayview,Home Goods,645,$26174.64,44.8,28
+2023-03,Bayview,Fitness,669,$36851.31,41.2,18
+2023-03,Bayview,Electronics,228,$47872.03,19.2,10
+2023-03,Goldfield,Outdoor Gear,285,$19928.63,37.1,11
+2023-03,Goldfield,Home Goods,382,$17054.28,46.4,6
+2023-03,Goldfield,Fitness,295,$15983.51,43.0,11
+2023-03,Goldfield,Electronics,128,$25341.76,19.4,11
+2023-04,North Coast,Outdoor Gear,597,$40251.05,36.6,21
+2023-04,North Coast,Home Goods,868,$36987.62,46.6,18
+2023-04,North Coast,Fitness,596,$33834.51,42.7,24
+2023-04,North Coast,Electronics,243,$49980.72,23.4,15
+2023-04,Harbor,Outdoor Gear,479,$32836.08,40.9,14
+2023-04,Harbor,Home Goods,620,$26224.24,42.7,11
+2023-04,Harbor,Fitness,447,$23399.91,39.4,22
+2023-04,Harbor,Electronics,186,$41578.46,21.8,11
+2023-04,Summit,Outdoor Gear,911,$62085.17,43.4,21
+2023-04,Summit,Home Goods,1029,$42664.89,44.9,15
+2023-04,Summit,Fitness,687,$38265.95,43.1,27
+2023-04,Summit,Electronics,374,$76170.50,29.6,26
+2023-04,Prairie,Outdoor Gear,386,$26119.73,37.1,14
+2023-04,Prairie,Home Goods,522,$22659.89,44.8,14
+2023-04,Prairie,Fitness,308,$16919.88,41.7,13
+2023-04,Prairie,Electronics,148,$31385.77,20.9,10
+2023-04,Lakeside,Outdoor Gear,424,$28816.23,38.9,15
+2023-04,Lakeside,Home Goods,707,$30072.77,46.6,26
+2023-04,Lakeside,Fitness,395,$21205.55,39.0,20
+2023-04,Lakeside,Electronics,213,$44905.81,21.1,12
+2023-04,Mesa,Outdoor Gear,425,$29238.16,38.9,9
+2023-04,Mesa,Home Goods,566,$23553.98,46.9,20
+2023-04,Mesa,Fitness,394,$20788.49,36.4,20
+2023-04,Mesa,Electronics,186,$39818.95,19.6,7
+2023-04,Pinecrest,Outdoor Gear,345,$23830.64,34.2,12
+2023-04,Pinecrest,Home Goods,428,$17268.19,42.5,9
+2023-04,Pinecrest,Fitness,300,$17256.40,41.8,12
+2023-04,Pinecrest,Electronics,146,$31855.88,24.7,4
+2023-04,Redrock,Outdoor Gear,490,$33163.31,36.4,13
+2023-04,Redrock,Home Goods,589,$24829.08,45.2,18
+2023-04,Redrock,Fitness,396,$21589.76,41.8,9
+2023-04,Redrock,Electronics,199,$41579.32,22.2,17
+2023-04,Bayview,Outdoor Gear,572,$40563.78,37.1,25
+2023-04,Bayview,Home Goods,661,$29140.19,47.9,11
+2023-04,Bayview,Fitness,514,$27709.27,40.9,17
+2023-04,Bayview,Electronics,214,$44927.19,23.3,11
+2023-04,Goldfield,Outdoor Gear,305,$20401.29,41.9,12
+2023-04,Goldfield,Home Goods,374,$15283.88,43.9,14
+2023-04,Goldfield,Fitness,256,$14086.64,39.2,12
+2023-04,Goldfield,Electronics,125,$27658.60,22.5,9
+2023-05,North Coast,Outdoor Gear,796,$54539.46,37.5,22
+2023-05,North Coast,Home Goods,710,$28836.40,43.2,17
+2023-05,North Coast,Fitness,458,$25851.74,38.4,16
+2023-05,North Coast,Electronics,296,$64508.96,18.7,17
+2023-05,Harbor,Outdoor Gear,551,$36090.34,40.7,36
+2023-05,Harbor,Home Goods,605,$25604.66,42.2,25
+2023-05,Harbor,Fitness,346,$18308.02,41.0,10
+2023-05,Harbor,Electronics,217,$47193.38,25.3,11
+2023-05,Summit,Outdoor Gear,1051,$74028.59,40.6,34
+2023-05,Summit,Home Goods,1124,$46656.44,49.4,25
+2023-05,Summit,Fitness,747,$39085.19,46.1,20
+2023-05,Summit,Electronics,416,$86249.82,21.6,37
+2023-05,Prairie,Outdoor Gear,436,$30840.93,34.4,7
+2023-05,Prairie,Home Goods,617,$24905.14,45.3,8
+2023-05,Prairie,Fitness,313,$16488.93,42.4,8
+2023-05,Prairie,Electronics,150,$30641.16,22.0,9
+2023-05,Lakeside,Outdoor Gear,697,$48925.19,35.1,19
+2023-05,Lakeside,Home Goods,687,$28722.22,44.2,15
+2023-05,Lakeside,Fitness,346,$18823.65,40.6,10
+2023-05,Lakeside,Electronics,197,$38993.12,21.8,6
+2023-05,Mesa,Outdoor Gear,537,$36037.75,32.6,12
+2023-05,Mesa,Home Goods,583,$23576.31,40.7,20
+2023-05,Mesa,Fitness,335,$18422.72,38.1,8
+2023-05,Mesa,Electronics,182,$39206.38,22.1,13
+2023-05,Pinecrest,Outdoor Gear,425,$29592.54,35.0,20
+2023-05,Pinecrest,Home Goods,492,$21288.56,42.8,9
+2023-05,Pinecrest,Fitness,278,$15986.84,37.8,8
+2023-05,Pinecrest,Electronics,148,$30667.22,21.4,11
+2023-05,Redrock,Outdoor Gear,631,$41635.31,41.0,21
+2023-05,Redrock,Home Goods,705,$28104.84,41.1,14
+2023-05,Redrock,Fitness,385,$20755.61,42.0,10
+2023-05,Redrock,Electronics,211,$42022.78,23.8,12
+2023-05,Bayview,Outdoor Gear,670,$46189.21,36.8,29
+2023-05,Bayview,Home Goods,745,$30158.77,42.7,18
+2023-05,Bayview,Fitness,442,$24083.08,38.1,26
+2023-05,Bayview,Electronics,246,$51471.03,18.4,19
+2023-05,Goldfield,Outdoor Gear,379,$26586.16,38.9,13
+2023-05,Goldfield,Home Goods,436,$18141.83,45.6,16
+2023-05,Goldfield,Fitness,222,$11578.15,40.7,15
+2023-05,Goldfield,Electronics,141,$28902.07,22.4,14
+2023-06,North Coast,Outdoor Gear,867,$57721.25,38.4,30
+2023-06,North Coast,Home Goods,893,$36600.30,41.9,19
+2023-06,North Coast,Fitness,454,$24485.83,41.9,10
+2023-06,North Coast,Electronics,256,$52661.05,21.0,19
+2023-06,Harbor,Outdoor Gear,771,$51943.99,38.7,12
+2023-06,Harbor,Home Goods,608,$25590.47,44.9,8
+2023-06,Harbor,Fitness,460,$24978.07,41.0,17
+2023-06,Harbor,Electronics,222,$46555.41,23.5,14
+2023-06,Summit,Outdoor Gear,1421,$101416.37,37.0,50
+2023-06,Summit,Home Goods,1165,$48021.46,49.6,26
+2023-06,Summit,Fitness,696,$38147.20,43.1,40
+2023-06,Summit,Electronics,369,$80203.27,21.7,22
+2023-06,Prairie,Outdoor Gear,520,$33715.85,36.2,23
+2023-06,Prairie,Home Goods,499,$22332.21,45.1,13
+2023-06,Prairie,Fitness,251,$13299.19,39.8,10
+2023-06,Prairie,Electronics,156,$33461.63,23.6,7
+2023-06,Lakeside,Outdoor Gear,692,$47914.41,35.6,24
+2023-06,Lakeside,Home Goods,628,$27093.12,43.1,22
+2023-06,Lakeside,Fitness,345,$17916.22,39.6,9
+2023-06,Lakeside,Electronics,191,$39338.79,23.1,10
+2023-06,Mesa,Outdoor Gear,656,$44711.21,39.3,12
+2023-06,Mesa,Home Goods,490,$21175.12,43.4,12
+2023-06,Mesa,Fitness,298,$15960.56,40.3,11
+2023-06,Mesa,Electronics,194,$40611.55,23.1,12
+2023-06,Pinecrest,Outdoor Gear,472,$32482.29,39.3,14
+2023-06,Pinecrest,Home Goods,547,$23570.65,46.1,11
+2023-06,Pinecrest,Fitness,239,$13394.65,43.5,8
+2023-06,Pinecrest,Electronics,148,$31518.22,19.9,11
+2023-06,Redrock,Outdoor Gear,775,$51552.45,38.6,17
+2023-06,Redrock,Home Goods,679,$28161.13,43.5,16
+2023-06,Redrock,Fitness,376,$21442.49,40.5,16
+2023-06,Redrock,Electronics,190,$39889.82,21.1,12
+2023-06,Bayview,Outdoor Gear,796,$53468.72,38.5,25
+2023-06,Bayview,Home Goods,702,$28940.40,41.0,27
+2023-06,Bayview,Fitness,444,$24689.21,44.6,22
+2023-06,Bayview,Electronics,226,$46166.24,20.5,17
+2023-06,Goldfield,Outdoor Gear,478,$33114.24,40.8,18
+2023-06,Goldfield,Home Goods,412,$17021.85,39.3,13
+2023-06,Goldfield,Fitness,246,$13554.59,40.4,8
+2023-06,Goldfield,Electronics,133,$26747.37,21.3,6
+2023-07,North Coast,Outdoor Gear,986,$66695.70,36.5,34
+2023-07,North Coast,Home Goods,850,$37877.89,47.4,22
+2023-07,North Coast,Fitness,422,$24560.42,39.4,23
+2023-07,North Coast,Electronics,286,$63554.84,23.0,26
+2023-07,Harbor,Outdoor Gear,914,$63019.63,38.9,24
+2023-07,Harbor,Home Goods,706,$30952.64,42.3,30
+2023-07,Harbor,Fitness,307,$16003.57,40.9,15
+2023-07,Harbor,Electronics,217,$48151.28,17.4,11
+2023-07,Summit,Outdoor Gear,1315,$87949.05,38.1,23
+2023-07,Summit,Home Goods,1227,$50681.86,44.8,25
+2023-07,Summit,Fitness,623,$33682.38,42.4,14
+2023-07,Summit,Electronics,435,$90397.44,22.1,31
+2023-07,Prairie,Outdoor Gear,574,$40192.21,38.5,22
+2023-07,Prairie,Home Goods,512,$21212.20,45.1,15
+2023-07,Prairie,Fitness,307,$17801.71,41.3,13
+2023-07,Prairie,Electronics,177,$34335.75,21.3,9
+2023-07,Lakeside,Outdoor Gear,862,$57074.83,35.8,46
+2023-07,Lakeside,Home Goods,510,$21497.80,43.5,24
+2023-07,Lakeside,Fitness,293,$16375.28,43.7,16
+2023-07,Lakeside,Electronics,198,$41194.49,19.1,11
+2023-07,Mesa,Outdoor Gear,697,$45995.97,39.2,16
+2023-07,Mesa,Home Goods,567,$24455.53,43.1,18
+2023-07,Mesa,Fitness,296,$16397.95,43.5,16
+2023-07,Mesa,Electronics,187,$39830.26,19.7,8
+2023-07,Pinecrest,Outdoor Gear,556,$37664.56,36.0,13
+2023-07,Pinecrest,Home Goods,453,$18904.15,40.1,11
+2023-07,Pinecrest,Fitness,236,$12597.48,44.6,7
+2023-07,Pinecrest,Electronics,148,$31745.01,23.2,7
+2023-07,Redrock,Outdoor Gear,691,$49044.53,37.6,22
+2023-07,Redrock,Home Goods,733,$30935.96,44.5,18
+2023-07,Redrock,Fitness,329,$17996.40,43.3,10
+2023-07,Redrock,Electronics,207,$45346.11,21.0,11
+2023-07,Bayview,Outdoor Gear,889,$60931.87,38.6,19
+2023-07,Bayview,Home Goods,695,$29118.23,41.9,16
+2023-07,Bayview,Fitness,422,$23433.28,43.7,13
+2023-07,Bayview,Electronics,277,$59389.98,21.1,17
+2023-07,Goldfield,Outdoor Gear,538,$37105.48,37.7,18
+2023-07,Goldfield,Home Goods,466,$19145.63,44.0,20
+2023-07,Goldfield,Fitness,195,$10879.53,41.9,11
+2023-07,Goldfield,Electronics,134,$28408.94,23.5,6
+2023-08,North Coast,Outdoor Gear,887,$61222.62,38.2,15
+2023-08,North Coast,Home Goods,944,$38899.69,45.4,22
+2023-08,North Coast,Fitness,457,$25851.66,43.3,16
+2023-08,North Coast,Electronics,306,$61665.93,22.1,22
+2023-08,Harbor,Outdoor Gear,751,$50490.31,37.8,24
+2023-08,Harbor,Home Goods,655,$27055.31,42.7,20
+2023-08,Harbor,Fitness,358,$20413.91,41.4,16
+2023-08,Harbor,Electronics,242,$50437.87,22.6,28
+2023-08,Summit,Outdoor Gear,1214,$80087.98,43.4,40
+2023-08,Summit,Home Goods,1276,$53682.06,50.8,35
+2023-08,Summit,Fitness,531,$27696.97,41.9,17
+2023-08,Summit,Electronics,402,$85723.18,27.1,17
+2023-08,Prairie,Outdoor Gear,532,$36812.14,34.9,11
+2023-08,Prairie,Home Goods,522,$22881.90,48.1,15
+2023-08,Prairie,Fitness,266,$15323.28,40.0,8
+2023-08,Prairie,Electronics,175,$37227.02,23.0,6
+2023-08,Lakeside,Outdoor Gear,592,$40561.34,36.3,20
+2023-08,Lakeside,Home Goods,634,$28348.43,45.7,15
+2023-08,Lakeside,Fitness,399,$21868.12,41.4,34
+2023-08,Lakeside,Electronics,188,$40476.09,24.7,13
+2023-08,Mesa,Outdoor Gear,621,$42430.68,39.8,23
+2023-08,Mesa,Home Goods,500,$20795.42,42.0,8
+2023-08,Mesa,Fitness,323,$17062.67,42.4,16
+2023-08,Mesa,Electronics,179,$37414.79,18.6,11
+2023-08,Pinecrest,Outdoor Gear,477,$32978.61,39.1,9
+2023-08,Pinecrest,Home Goods,438,$18530.10,42.7,10
+2023-08,Pinecrest,Fitness,230,$12285.04,38.9,9
+2023-08,Pinecrest,Electronics,155,$33183.20,23.5,8
+2023-08,Redrock,Outdoor Gear,749,$52295.92,36.0,17
+2023-08,Redrock,Home Goods,588,$24709.65,41.0,14
+2023-08,Redrock,Fitness,322,$17281.15,40.2,8
+2023-08,Redrock,Electronics,249,$53007.52,22.9,24
+2023-08,Bayview,Outdoor Gear,800,$52338.90,37.7,23
+2023-08,Bayview,Home Goods,725,$29621.25,42.3,21
+2023-08,Bayview,Fitness,398,$22567.18,41.6,10
+2023-08,Bayview,Electronics,283,$60303.39,24.4,17
+2023-08,Goldfield,Outdoor Gear,394,$26865.04,38.8,10
+2023-08,Goldfield,Home Goods,420,$17374.19,43.9,11
+2023-08,Goldfield,Fitness,220,$11367.47,42.5,10
+2023-08,Goldfield,Electronics,162,$34433.85,24.3,10
+2023-09,North Coast,Outdoor Gear,661,$46356.68,35.7,14
+2023-09,North Coast,Home Goods,861,$36282.35,46.0,27
+2023-09,North Coast,Fitness,477,$27415.45,41.2,22
+2023-09,North Coast,Electronics,296,$65011.53,24.7,16
+2023-09,Harbor,Outdoor Gear,638,$42714.67,35.8,23
+2023-09,Harbor,Home Goods,726,$29630.58,44.9,15
+2023-09,Harbor,Fitness,426,$22432.61,41.2,14
+2023-09,Harbor,Electronics,234,$49686.41,21.0,11
+2023-09,Summit,Outdoor Gear,983,$68711.86,40.7,34
+2023-09,Summit,Home Goods,1403,$60997.42,44.3,28
+2023-09,Summit,Fitness,819,$44778.39,44.7,30
+2023-09,Summit,Electronics,481,$100319.13,26.0,42
+2023-09,Prairie,Outdoor Gear,449,$31209.63,36.5,5
+2023-09,Prairie,Home Goods,649,$26690.97,46.9,16
+2023-09,Prairie,Fitness,306,$16945.27,40.3,18
+2023-09,Prairie,Electronics,206,$43782.06,23.2,18
+2023-09,Lakeside,Outdoor Gear,527,$34868.49,37.4,18
+2023-09,Lakeside,Home Goods,674,$28521.22,43.9,31
+2023-09,Lakeside,Fitness,382,$20306.07,40.1,15
+2023-09,Lakeside,Electronics,222,$45971.34,18.9,16
+2023-09,Mesa,Outdoor Gear,457,$31902.71,39.3,20
+2023-09,Mesa,Home Goods,620,$25686.05,49.1,16
+2023-09,Mesa,Fitness,316,$17101.48,39.9,10
+2023-09,Mesa,Electronics,207,$42381.38,20.7,26
+2023-09,Pinecrest,Outdoor Gear,370,$25649.79,42.5,18
+2023-09,Pinecrest,Home Goods,595,$25620.54,44.9,17
+2023-09,Pinecrest,Fitness,313,$17271.59,41.7,12
+2023-09,Pinecrest,Electronics,164,$34472.83,23.6,12
+2023-09,Redrock,Outdoor Gear,531,$38130.39,40.3,13
+2023-09,Redrock,Home Goods,652,$27465.56,42.6,20
+2023-09,Redrock,Fitness,365,$19784.22,43.6,13
+2023-09,Redrock,Electronics,235,$50174.60,22.8,12
+2023-09,Bayview,Outdoor Gear,762,$52071.00,37.4,24
+2023-09,Bayview,Home Goods,850,$36231.06,44.0,34
+2023-09,Bayview,Fitness,449,$23535.72,38.5,13
+2023-09,Bayview,Electronics,253,$53887.50,21.5,13
+2023-09,Goldfield,Outdoor Gear,329,$23356.94,36.0,10
+2023-09,Goldfield,Home Goods,459,$20480.13,45.4,10
+2023-09,Goldfield,Fitness,272,$14988.32,39.5,18
+2023-09,Goldfield,Electronics,157,$33942.05,19.6,12
+2023-10,North Coast,Outdoor Gear,582,$38697.49,37.7,22
+2023-10,North Coast,Home Goods,981,$39884.24,43.7,28
+2023-10,North Coast,Fitness,431,$23821.90,40.4,10
+2023-10,North Coast,Electronics,317,$66362.76,20.0,14
+2023-10,Harbor,Outdoor Gear,447,$29716.21,38.4,16
+2023-10,Harbor,Home Goods,849,$33251.11,46.9,19
+2023-10,Harbor,Fitness,408,$22200.31,40.2,21
+2023-10,Harbor,Electronics,259,$56887.94,19.1,13
+2023-10,Summit,Outdoor Gear,955,$60456.80,40.8,47
+2023-10,Summit,Home Goods,1477,$62472.35,47.4,45
+2023-10,Summit,Fitness,791,$44782.14,44.8,44
+2023-10,Summit,Electronics,537,$108661.67,29.1,24
+2023-10,Prairie,Outdoor Gear,286,$19535.96,39.3,9
+2023-10,Prairie,Home Goods,541,$22636.29,44.5,23
+2023-10,Prairie,Fitness,289,$15930.95,39.5,14
+2023-10,Prairie,Electronics,207,$44682.64,21.2,14
+2023-10,Lakeside,Outdoor Gear,429,$28285.79,41.7,21
+2023-10,Lakeside,Home Goods,711,$30374.70,46.8,19
+2023-10,Lakeside,Fitness,409,$21994.68,40.3,11
+2023-10,Lakeside,Electronics,248,$51718.25,21.9,15
+2023-10,Mesa,Outdoor Gear,382,$26637.10,38.1,14
+2023-10,Mesa,Home Goods,757,$31960.02,41.9,25
+2023-10,Mesa,Fitness,306,$16193.45,38.4,11
+2023-10,Mesa,Electronics,223,$47414.04,24.9,11
+2023-10,Pinecrest,Outdoor Gear,287,$18917.74,38.1,7
+2023-10,Pinecrest,Home Goods,619,$25942.59,41.6,11
+2023-10,Pinecrest,Fitness,281,$15918.40,38.7,6
+2023-10,Pinecrest,Electronics,187,$40048.96,23.0,28
+2023-10,Redrock,Outdoor Gear,404,$27872.72,39.1,10
+2023-10,Redrock,Home Goods,736,$32342.25,42.2,14
+2023-10,Redrock,Fitness,328,$18040.70,40.7,10
+2023-10,Redrock,Electronics,266,$56032.30,18.7,21
+2023-10,Bayview,Outdoor Gear,475,$32340.29,36.2,13
+2023-10,Bayview,Home Goods,948,$42225.95,44.5,23
+2023-10,Bayview,Fitness,453,$25831.55,40.5,21
+2023-10,Bayview,Electronics,332,$67290.00,19.4,16
+2023-10,Goldfield,Outdoor Gear,290,$20809.43,36.6,9
+2023-10,Goldfield,Home Goods,550,$22555.51,43.2,16
+2023-10,Goldfield,Fitness,239,$12459.04,41.1,10
+2023-10,Goldfield,Electronics,181,$38230.43,21.2,11
+2023-11,North Coast,Outdoor Gear,475,$31280.93,37.5,10
+2023-11,North Coast,Home Goods,1400,$59303.63,42.1,67
+2023-11,North Coast,Fitness,436,$23970.21,40.5,12
+2023-11,North Coast,Electronics,457,$91426.40,20.8,35
+2023-11,Harbor,Outdoor Gear,341,$25325.21,34.8,10
+2023-11,Harbor,Home Goods,1167,$48341.93,44.4,22
+2023-11,Harbor,Fitness,381,$20094.40,40.7,10
+2023-11,Harbor,Electronics,413,$88804.37,22.3,18
+2023-11,Summit,Outdoor Gear,738,$48723.52,40.1,25
+2023-11,Summit,Home Goods,1930,$78387.06,47.0,60
+2023-11,Summit,Fitness,723,$40876.67,45.4,41
+2023-11,Summit,Electronics,742,$158178.02,22.2,42
+2023-11,Prairie,Outdoor Gear,326,$21097.17,41.6,17
+2023-11,Prairie,Home Goods,886,$35785.74,43.3,14
+2023-11,Prairie,Fitness,287,$16048.73,45.2,13
+2023-11,Prairie,Electronics,293,$62932.12,17.2,12
+2023-11,Lakeside,Outdoor Gear,323,$21329.07,35.4,9
+2023-11,Lakeside,Home Goods,910,$39469.14,45.9,21
+2023-11,Lakeside,Fitness,355,$18910.56,39.2,8
+2023-11,Lakeside,Electronics,320,$66771.77,20.7,19
+2023-11,Mesa,Outdoor Gear,315,$21438.18,39.0,10
+2023-11,Mesa,Home Goods,1023,$42424.80,44.7,26
+2023-11,Mesa,Fitness,312,$16802.44,41.2,9
+2023-11,Mesa,Electronics,357,$71584.53,22.3,24
+2023-11,Pinecrest,Outdoor Gear,274,$18059.52,37.2,10
+2023-11,Pinecrest,Home Goods,779,$33714.57,44.0,25
+2023-11,Pinecrest,Fitness,268,$14439.82,42.0,16
+2023-11,Pinecrest,Electronics,338,$71510.38,21.7,21
+2023-11,Redrock,Outdoor Gear,356,$24313.18,33.6,9
+2023-11,Redrock,Home Goods,937,$39390.94,44.3,40
+2023-11,Redrock,Fitness,323,$17862.08,43.4,12
+2023-11,Redrock,Electronics,385,$77651.61,26.3,18
+2023-11,Bayview,Outdoor Gear,532,$34865.46,38.7,25
+2023-11,Bayview,Home Goods,1184,$48578.13,44.7,60
+2023-11,Bayview,Fitness,461,$26094.78,40.2,37
+2023-11,Bayview,Electronics,429,$89816.49,19.3,47
+2023-11,Goldfield,Outdoor Gear,250,$17051.11,40.4,6
+2023-11,Goldfield,Home Goods,588,$24731.08,45.0,14
+2023-11,Goldfield,Fitness,199,$10443.47,41.1,8
+2023-11,Goldfield,Electronics,260,$54009.86,26.2,12
+2023-12,North Coast,Outdoor Gear,617,$39680.48,37.1,17
+2023-12,North Coast,Home Goods,1780,$75728.71,44.2,30
+2023-12,North Coast,Fitness,435,$22895.93,39.5,15
+2023-12,North Coast,Electronics,570,$122877.63,23.1,29
+2023-12,Harbor,Outdoor Gear,437,$28919.34,37.1,16
+2023-12,Harbor,Home Goods,1355,$58339.25,41.7,53
+2023-12,Harbor,Fitness,314,$17019.97,41.3,17
+2023-12,Harbor,Electronics,546,$117455.52,20.2,41
+2023-12,Summit,Outdoor Gear,814,$56486.39,40.8,29
+2023-12,Summit,Home Goods,2693,$110338.50,46.7,107
+2023-12,Summit,Fitness,611,$34702.84,45.3,27
+2023-12,Summit,Electronics,981,$192892.26,21.9,68
+2023-12,Prairie,Outdoor Gear,356,$25044.66,34.8,17
+2023-12,Prairie,Home Goods,971,$38217.87,45.9,24
+2023-12,Prairie,Fitness,270,$14326.00,37.8,10
+2023-12,Prairie,Electronics,350,$72448.16,23.7,17
+2023-12,Lakeside,Outdoor Gear,480,$32304.39,41.7,14
+2023-12,Lakeside,Home Goods,1037,$43378.53,45.9,32
+2023-12,Lakeside,Fitness,298,$16042.47,41.2,13
+2023-12,Lakeside,Electronics,421,$93070.69,23.9,27
+2023-12,Mesa,Outdoor Gear,420,$29777.96,32.7,15
+2023-12,Mesa,Home Goods,1152,$47258.64,42.1,27
+2023-12,Mesa,Fitness,288,$15515.50,36.1,12
+2023-12,Mesa,Electronics,435,$94945.41,20.7,32
+2023-12,Pinecrest,Outdoor Gear,364,$25035.50,35.7,14
+2023-12,Pinecrest,Home Goods,929,$40775.21,46.5,26
+2023-12,Pinecrest,Fitness,232,$12306.46,41.0,6
+2023-12,Pinecrest,Electronics,346,$73945.56,22.7,28
+2023-12,Redrock,Outdoor Gear,427,$28311.57,37.1,13
+2023-12,Redrock,Home Goods,1398,$59407.89,45.1,45
+2023-12,Redrock,Fitness,318,$16950.94,41.2,11
+2023-12,Redrock,Electronics,506,$103531.46,22.3,37
+2023-12,Bayview,Outdoor Gear,545,$36620.84,37.2,18
+2023-12,Bayview,Home Goods,1767,$74661.35,42.9,29
+2023-12,Bayview,Fitness,403,$21117.92,39.7,6
+2023-12,Bayview,Electronics,572,$125930.43,23.3,51
+2023-12,Goldfield,Outdoor Gear,315,$20940.28,36.9,9
+2023-12,Goldfield,Home Goods,911,$37021.48,45.2,12
+2023-12,Goldfield,Fitness,190,$10516.16,39.7,7
+2023-12,Goldfield,Electronics,290,$57911.51,24.8,23
+2024-01,North Coast,Outdoor Gear,383,$26630.81,35.6,14
+2024-01,North Coast,Home Goods,745,$32106.51,39.1,17
+2024-01,North Coast,Fitness,928,$51655.60,40.9,30
+2024-01,North Coast,Electronics,275,$53247.00,23.1,14
+2024-01,Harbor,Outdoor Gear,292,$19844.43,38.5,10
+2024-01,Harbor,Home Goods,538,$22422.15,44.0,12
+2024-01,Harbor,Fitness,830,$43610.85,41.7,43
+2024-01,Harbor,Electronics,234,$47639.30,23.4,16
+2024-01,Summit,Outdoor Gear,637,$44171.15,38.7,19
+2024-01,Summit,Home Goods,1376,$58611.91,45.1,33
+2024-01,Summit,Fitness,1339,$75170.32,48.0,86
+2024-01,Summit,Electronics,443,$92065.25,24.6,21
+2024-01,Prairie,Outdoor Gear,223,$14282.82,35.5,6
+2024-01,Prairie,Home Goods,473,$19541.53,44.9,12
+2024-01,Prairie,Fitness,506,$28093.97,39.2,19
+2024-01,Prairie,Electronics,162,$34662.86,23.9,14
+2024-01,Lakeside,Outdoor Gear,284,$18804.17,36.7,8
+2024-01,Lakeside,Home Goods,559,$24061.84,44.0,21
+2024-01,Lakeside,Fitness,678,$35453.53,42.1,28
+2024-01,Lakeside,Electronics,249,$53189.21,22.6,14
+2024-01,Mesa,Outdoor Gear,234,$16225.43,36.3,8
+2024-01,Mesa,Home Goods,503,$20721.99,45.6,12
+2024-01,Mesa,Fitness,558,$30089.95,41.2,29
+2024-01,Mesa,Electronics,209,$45129.66,20.8,16
+2024-01,Pinecrest,Outdoor Gear,209,$14668.65,39.8,4
+2024-01,Pinecrest,Home Goods,429,$17327.90,44.6,9
+2024-01,Pinecrest,Fitness,580,$32752.91,44.4,34
+2024-01,Pinecrest,Electronics,156,$33898.27,19.1,9
+2024-01,Redrock,Outdoor Gear,303,$20705.00,36.1,8
+2024-01,Redrock,Home Goods,598,$24024.67,45.3,12
+2024-01,Redrock,Fitness,799,$43419.80,39.3,25
+2024-01,Redrock,Electronics,198,$40981.50,22.9,9
+2024-01,Bayview,Outdoor Gear,294,$21309.13,38.1,8
+2024-01,Bayview,Home Goods,757,$32329.78,46.0,22
+2024-01,Bayview,Fitness,743,$39989.73,45.1,29
+2024-01,Bayview,Electronics,265,$56109.20,19.5,14
+2024-01,Goldfield,Outdoor Gear,179,$11758.94,35.0,4
+2024-01,Goldfield,Home Goods,399,$16839.34,46.8,9
+2024-01,Goldfield,Fitness,456,$25692.28,40.2,19
+2024-01,Goldfield,Electronics,147,$29001.29,22.6,5
+2024-02,North Coast,Outdoor Gear,382,$26381.36,38.1,12
+2024-02,North Coast,Home Goods,807,$32293.61,43.4,20
+2024-02,North Coast,Fitness,641,$36119.59,40.0,28
+2024-02,North Coast,Electronics,252,$52432.23,19.3,10
+2024-02,Harbor,Outdoor Gear,334,$23287.69,39.3,10
+2024-02,Harbor,Home Goods,612,$25254.40,43.1,14
+2024-02,Harbor,Fitness,579,$30478.32,42.0,31
+2024-02,Harbor,Electronics,195,$41786.32,23.1,9
+2024-02,Summit,Outdoor Gear,770,$51919.67,37.4,27
+2024-02,Summit,Home Goods,1232,$52469.08,48.1,38
+2024-02,Summit,Fitness,1267,$71764.24,42.5,51
+2024-02,Summit,Electronics,540,$117189.46,23.3,18
+2024-02,Prairie,Outdoor Gear,241,$16268.38,36.0,9
+2024-02,Prairie,Home Goods,352,$15087.80,43.7,23
+2024-02,Prairie,Fitness,407,$22092.32,39.2,15
+2024-02,Prairie,Electronics,163,$34638.53,24.4,15
+2024-02,Lakeside,Outdoor Gear,319,$21230.42,36.6,10
+2024-02,Lakeside,Home Goods,544,$22129.91,42.0,10
+2024-02,Lakeside,Fitness,524,$28747.68,39.1,17
+2024-02,Lakeside,Electronics,174,$35759.63,20.3,8
+2024-02,Mesa,Outdoor Gear,264,$18498.01,38.3,6
+2024-02,Mesa,Home Goods,490,$20445.71,44.2,12
+2024-02,Mesa,Fitness,493,$27634.34,41.4,22
+2024-02,Mesa,Electronics,178,$37816.92,25.3,15
+2024-02,Pinecrest,Outdoor Gear,223,$15283.74,38.5,6
+2024-02,Pinecrest,Home Goods,473,$20328.77,43.6,7
+2024-02,Pinecrest,Fitness,421,$22220.22,40.4,16
+2024-02,Pinecrest,Electronics,136,$28964.83,21.0,9
+2024-02,Redrock,Outdoor Gear,273,$18803.96,38.3,8
+2024-02,Redrock,Home Goods,554,$23407.77,44.7,12
+2024-02,Redrock,Fitness,527,$28619.52,39.6,10
+2024-02,Redrock,Electronics,170,$37722.78,19.8,13
+2024-02,Bayview,Outdoor Gear,389,$26146.18,33.3,17
+2024-02,Bayview,Home Goods,692,$28376.65,43.6,14
+2024-02,Bayview,Fitness,689,$38735.45,38.2,33
+2024-02,Bayview,Electronics,198,$42776.74,19.7,9
+2024-02,Goldfield,Outdoor Gear,190,$12912.29,34.9,4
+2024-02,Goldfield,Home Goods,351,$14878.21,47.0,12
+2024-02,Goldfield,Fitness,417,$23042.34,42.1,16
+2024-02,Goldfield,Electronics,121,$25301.70,24.8,12
+2024-03,North Coast,Outdoor Gear,536,$35237.24,39.0,18
+2024-03,North Coast,Home Goods,860,$36182.28,44.0,30
+2024-03,North Coast,Fitness,727,$39898.10,40.5,31
+2024-03,North Coast,Electronics,265,$54446.41,20.7,10
+2024-03,Harbor,Outdoor Gear,481,$32102.79,36.8,16
+2024-03,Harbor,Home Goods,652,$26462.91,45.3,19
+2024-03,Harbor,Fitness,518,$30184.43,42.3,30
+2024-03,Harbor,Electronics,249,$53798.20,21.5,13
+2024-03,Summit,Outdoor Gear,872,$57074.52,39.3,26
+2024-03,Summit,Home Goods,1631,$71661.43,47.0,44
+2024-03,Summit,Fitness,1373,$72659.79,43.8,36
+2024-03,Summit,Electronics,448,$96724.82,22.9,20
+2024-03,Prairie,Outdoor Gear,317,$20700.54,36.3,12
+2024-03,Prairie,Home Goods,546,$21982.99,43.4,12
+2024-03,Prairie,Fitness,407,$22313.79,40.0,10
+2024-03,Prairie,Electronics,190,$39236.33,21.8,10
+2024-03,Lakeside,Outdoor Gear,388,$26129.51,37.6,8
+2024-03,Lakeside,Home Goods,654,$27657.19,44.1,18
+2024-03,Lakeside,Fitness,483,$26356.09,40.5,17
+2024-03,Lakeside,Electronics,190,$37908.32,23.5,10
+2024-03,Mesa,Outdoor Gear,345,$24033.51,34.5,12
+2024-03,Mesa,Home Goods,519,$21427.43,47.5,12
+2024-03,Mesa,Fitness,396,$21269.80,40.0,24
+2024-03,Mesa,Electronics,158,$33253.91,25.8,7
+2024-03,Pinecrest,Outdoor Gear,276,$19052.88,35.3,8
+2024-03,Pinecrest,Home Goods,456,$20132.27,46.1,15
+2024-03,Pinecrest,Fitness,428,$23509.60,41.6,17
+2024-03,Pinecrest,Electronics,163,$34737.23,23.4,6
+2024-03,Redrock,Outdoor Gear,400,$25998.94,36.6,14
+2024-03,Redrock,Home Goods,616,$25768.40,39.0,12
+2024-03,Redrock,Fitness,492,$25633.13,44.5,17
+2024-03,Redrock,Electronics,230,$48699.64,22.3,13
+2024-03,Bayview,Outdoor Gear,439,$29943.79,37.4,16
+2024-03,Bayview,Home Goods,840,$37245.10,44.6,16
+2024-03,Bayview,Fitness,573,$31519.81,43.2,27
+2024-03,Bayview,Electronics,244,$49916.55,23.9,14
+2024-03,Goldfield,Outdoor Gear,290,$19443.06,35.8,11
+2024-03,Goldfield,Home Goods,402,$16978.93,43.4,12
+2024-03,Goldfield,Fitness,291,$16275.23,41.1,10
+2024-03,Goldfield,Electronics,136,$28728.64,20.5,7
+2024-04,North Coast,Outdoor Gear,633,$43121.69,39.6,16
+2024-04,North Coast,Home Goods,963,$40633.85,41.8,14
+2024-04,North Coast,Fitness,532,$29496.39,41.2,19
+2024-04,North Coast,Electronics,262,$53913.86,23.3,13
+2024-04,Harbor,Outdoor Gear,537,$36474.52,37.0,13
+2024-04,Harbor,Home Goods,685,$27800.13,42.8,11
+2024-04,Harbor,Fitness,401,$21895.67,41.0,16
+2024-04,Harbor,Electronics,203,$41723.56,18.6,19
+2024-04,Summit,Outdoor Gear,1343,$89522.35,40.9,40
+2024-04,Summit,Home Goods,2176,$88860.77,47.9,76
+2024-04,Summit,Fitness,979,$54189.55,43.1,56
+2024-04,Summit,Electronics,570,$121882.82,23.7,29
+2024-04,Prairie,Outdoor Gear,345,$24493.62,41.9,14
+2024-04,Prairie,Home Goods,563,$23090.03,43.6,20
+2024-04,Prairie,Fitness,363,$20448.04,41.4,15
+2024-04,Prairie,Electronics,172,$35673.01,24.1,9
+2024-04,Lakeside,Outdoor Gear,547,$36998.86,40.1,11
+2024-04,Lakeside,Home Goods,698,$29391.27,42.2,17
+2024-04,Lakeside,Fitness,408,$23804.17,37.9,13
+2024-04,Lakeside,Electronics,214,$44998.13,22.2,14
+2024-04,Mesa,Outdoor Gear,537,$34495.96,44.1,26
+2024-04,Mesa,Home Goods,657,$28807.81,42.7,15
+2024-04,Mesa,Fitness,379,$19983.54,40.8,11
+2024-04,Mesa,Electronics,213,$46247.89,22.2,8
+2024-04,Pinecrest,Outdoor Gear,379,$25958.19,37.9,15
+2024-04,Pinecrest,Home Goods,485,$20112.77,43.8,9
+2024-04,Pinecrest,Fitness,319,$17416.30,43.3,14
+2024-04,Pinecrest,Electronics,148,$31181.29,23.2,6
+2024-04,Redrock,Outdoor Gear,617,$41988.75,37.4,21
+2024-04,Redrock,Home Goods,634,$27377.77,44.5,13
+2024-04,Redrock,Fitness,449,$24086.65,41.4,16
+2024-04,Redrock,Electronics,228,$48326.83,24.0,11
+2024-04,Bayview,Outdoor Gear,713,$48484.33,36.6,14
+2024-04,Bayview,Home Goods,820,$34173.33,44.8,20
+2024-04,Bayview,Fitness,492,$26311.49,37.8,16
+2024-04,Bayview,Electronics,226,$47947.81,21.8,10
+2024-04,Goldfield,Outdoor Gear,314,$20098.65,38.5,12
+2024-04,Goldfield,Home Goods,438,$18230.90,44.3,7
+2024-04,Goldfield,Fitness,252,$14135.68,41.7,14
+2024-04,Goldfield,Electronics,138,$28981.86,24.8,11
+2024-05,North Coast,Outdoor Gear,865,$59966.99,38.5,25
+2024-05,North Coast,Home Goods,913,$39929.85,45.6,14
+2024-05,North Coast,Fitness,610,$32797.31,38.8,19
+2024-05,North Coast,Electronics,263,$52741.18,20.8,14
+2024-05,Harbor,Outdoor Gear,797,$56806.33,33.9,21
+2024-05,Harbor,Home Goods,746,$32219.60,43.9,17
+2024-05,Harbor,Fitness,438,$23840.69,40.4,11
+2024-05,Harbor,Electronics,224,$48088.76,21.2,13
+2024-05,Summit,Outdoor Gear,1952,$133924.45,42.7,56
+2024-05,Summit,Home Goods,2282,$92589.05,45.9,44
+2024-05,Summit,Fitness,1135,$61334.33,43.1,68
+2024-05,Summit,Electronics,641,$132645.29,28.4,34
+2024-05,Prairie,Outdoor Gear,503,$34969.73,36.8,16
+2024-05,Prairie,Home Goods,505,$22077.77,47.4,11
+2024-05,Prairie,Fitness,291,$15859.64,38.6,7
+2024-05,Prairie,Electronics,184,$39438.65,21.5,9
+2024-05,Lakeside,Outdoor Gear,595,$40616.92,37.4,15
+2024-05,Lakeside,Home Goods,648,$27857.26,43.8,27
+2024-05,Lakeside,Fitness,395,$23264.54,41.1,15
+2024-05,Lakeside,Electronics,238,$50902.20,22.2,12
+2024-05,Mesa,Outdoor Gear,574,$40172.25,40.2,18
+2024-05,Mesa,Home Goods,723,$30969.19,41.1,18
+2024-05,Mesa,Fitness,383,$20924.84,40.9,12
+2024-05,Mesa,Electronics,203,$42781.97,23.4,8
+2024-05,Pinecrest,Outdoor Gear,544,$37069.59,36.1,8
+2024-05,Pinecrest,Home Goods,572,$21901.57,44.6,12
+2024-05,Pinecrest,Fitness,301,$16520.51,39.9,17
+2024-05,Pinecrest,Electronics,149,$29742.56,22.2,11
+2024-05,Redrock,Outdoor Gear,579,$40643.22,38.9,18
+2024-05,Redrock,Home Goods,776,$33043.21,45.4,25
+2024-05,Redrock,Fitness,439,$24211.38,41.7,25
+2024-05,Redrock,Electronics,221,$45217.30,21.7,25
+2024-05,Bayview,Outdoor Gear,726,$49367.63,39.5,27
+2024-05,Bayview,Home Goods,918,$39104.27,42.2,14
+2024-05,Bayview,Fitness,461,$24722.94,40.9,16
+2024-05,Bayview,Electronics,247,$51621.92,19.5,16
+2024-05,Goldfield,Outdoor Gear,424,$29374.86,36.2,18
+2024-05,Goldfield,Home Goods,541,$23141.96,44.7,10
+2024-05,Goldfield,Fitness,248,$13769.49,41.6,7
+2024-05,Goldfield,Electronics,142,$30246.53,21.6,14
+2024-06,North Coast,Outdoor Gear,998,$69751.36,38.6,15
+2024-06,North Coast,Home Goods,925,$38595.63,42.2,31
+2024-06,North Coast,Fitness,492,$27190.49,43.9,29
+2024-06,North Coast,Electronics,290,$59124.83,23.4,9
+2024-06,Harbor,Outdoor Gear,797,$54455.81,35.9,52
+2024-06,Harbor,Home Goods,728,$31230.40,42.5,14
+2024-06,Harbor,Fitness,388,$21038.50,42.4,17
+2024-06,Harbor,Electronics,235,$51652.00,20.4,29
+2024-06,Summit,Outdoor Gear,2573,$179025.94,39.6,132
+2024-06,Summit,Home Goods,2321,$102278.63,48.5,66
+2024-06,Summit,Fitness,1150,$64316.57,40.7,46
+2024-06,Summit,Electronics,750,$157468.22,27.9,35
+2024-06,Prairie,Outdoor Gear,594,$41457.18,33.9,13
+2024-06,Prairie,Home Goods,452,$18584.02,47.1,17
+2024-06,Prairie,Fitness,301,$16126.98,39.7,10
+2024-06,Prairie,Electronics,200,$41959.10,27.3,12
+2024-06,Lakeside,Outdoor Gear,807,$55258.42,37.5,41
+2024-06,Lakeside,Home Goods,583,$23586.78,46.5,14
+2024-06,Lakeside,Fitness,388,$21050.27,43.4,12
+2024-06,Lakeside,Electronics,215,$46056.24,21.7,11
+2024-06,Mesa,Outdoor Gear,688,$47067.00,36.0,28
+2024-06,Mesa,Home Goods,595,$25655.82,45.5,17
+2024-06,Mesa,Fitness,348,$19165.58,39.1,17
+2024-06,Mesa,Electronics,216,$44222.08,26.2,19
+2024-06,Pinecrest,Outdoor Gear,540,$35974.38,40.3,18
+2024-06,Pinecrest,Home Goods,505,$21940.68,43.0,17
+2024-06,Pinecrest,Fitness,304,$17632.39,38.8,17
+2024-06,Pinecrest,Electronics,175,$36930.02,22.8,17
+2024-06,Redrock,Outdoor Gear,752,$52653.47,40.3,20
+2024-06,Redrock,Home Goods,709,$30049.13,44.6,17
+2024-06,Redrock,Fitness,374,$20950.56,40.5,19
+2024-06,Redrock,Electronics,235,$49381.10,24.1,8
+2024-06,Bayview,Outdoor Gear,1020,$66331.20,36.8,30
+2024-06,Bayview,Home Goods,890,$37217.24,45.0,22
+2024-06,Bayview,Fitness,386,$22190.23,39.5,14
+2024-06,Bayview,Electronics,277,$61867.78,21.0,13
+2024-06,Goldfield,Outdoor Gear,451,$28202.02,38.3,12
+2024-06,Goldfield,Home Goods,421,$17500.21,44.3,7
+2024-06,Goldfield,Fitness,221,$12373.69,40.3,12
+2024-06,Goldfield,Electronics,126,$26176.74,22.3,6
+2024-07,North Coast,Outdoor Gear,967,$63540.80,35.9,22
+2024-07,North Coast,Home Goods,838,$37544.91,46.6,23
+2024-07,North Coast,Fitness,487,$26776.35,37.4,26
+2024-07,North Coast,Electronics,271,$62018.09,17.7,11
+2024-07,Harbor,Outdoor Gear,789,$52816.21,36.3,18
+2024-07,Harbor,Home Goods,632,$27212.68,42.7,21
+2024-07,Harbor,Fitness,363,$20048.20,38.6,14
+2024-07,Harbor,Electronics,269,$58533.95,20.1,15
+2024-07,Summit,Outdoor Gear,2758,$180382.79,38.5,47
+2024-07,Summit,Home Goods,2361,$103132.07,47.0,70
+2024-07,Summit,Fitness,1274,$71977.30,43.1,30
+2024-07,Summit,Electronics,901,$189783.60,25.5,40
+2024-07,Prairie,Outdoor Gear,737,$48945.19,39.5,23
+2024-07,Prairie,Home Goods,523,$22529.09,43.9,15
+2024-07,Prairie,Fitness,289,$15769.61,39.7,17
+2024-07,Prairie,Electronics,181,$37687.33,22.3,7
+2024-07,Lakeside,Outdoor Gear,889,$57726.64,41.1,24
+2024-07,Lakeside,Home Goods,613,$25004.19,46.3,12
+2024-07,Lakeside,Fitness,342,$18720.58,40.5,11
+2024-07,Lakeside,Electronics,223,$47081.52,24.0,28
+2024-07,Mesa,Outdoor Gear,807,$54747.23,38.9,22
+2024-07,Mesa,Home Goods,602,$25559.34,45.2,16
+2024-07,Mesa,Fitness,320,$16943.86,43.3,14
+2024-07,Mesa,Electronics,193,$39044.15,25.3,10
+2024-07,Pinecrest,Outdoor Gear,734,$50554.00,37.6,33
+2024-07,Pinecrest,Home Goods,586,$24283.74,46.8,13
+2024-07,Pinecrest,Fitness,294,$16129.78,41.9,17
+2024-07,Pinecrest,Electronics,147,$30486.59,21.6,7
+2024-07,Redrock,Outdoor Gear,848,$58943.47,37.8,25
+2024-07,Redrock,Home Goods,784,$33531.19,42.1,14
+2024-07,Redrock,Fitness,375,$20644.65,37.7,12
+2024-07,Redrock,Electronics,226,$48613.05,19.2,15
+2024-07,Bayview,Outdoor Gear,1064,$73259.03,38.6,42
+2024-07,Bayview,Home Goods,861,$35562.45,42.1,24
+2024-07,Bayview,Fitness,415,$23112.91,38.5,14
+2024-07,Bayview,Electronics,334,$69789.77,19.9,17
+2024-07,Goldfield,Outdoor Gear,563,$38145.20,35.7,22
+2024-07,Goldfield,Home Goods,394,$16506.22,46.2,10
+2024-07,Goldfield,Fitness,227,$12742.63,39.2,9
+2024-07,Goldfield,Electronics,160,$33751.41,23.4,10
+2024-08,North Coast,Outdoor Gear,1010,$65571.87,38.4,28
+2024-08,North Coast,Home Goods,989,$41866.12,43.6,15
+2024-08,North Coast,Fitness,493,$27701.42,39.6,24
+2024-08,North Coast,Electronics,362,$79522.15,18.6,43
+2024-08,Harbor,Outdoor Gear,732,$48797.32,38.1,14
+2024-08,Harbor,Home Goods,806,$33624.80,44.4,17
+2024-08,Harbor,Fitness,453,$24850.85,40.0,22
+2024-08,Harbor,Electronics,256,$53854.42,22.3,20
+2024-08,Summit,Outdoor Gear,2930,$190588.08,42.7,96
+2024-08,Summit,Home Goods,2790,$116573.62,46.1,72
+2024-08,Summit,Fitness,1089,$62107.59,46.0,82
+2024-08,Summit,Electronics,975,$198283.84,23.3,85
+2024-08,Prairie,Outdoor Gear,604,$42312.18,37.8,25
+2024-08,Prairie,Home Goods,570,$23349.06,45.9,13
+2024-08,Prairie,Fitness,295,$16526.17,43.0,10
+2024-08,Prairie,Electronics,175,$36581.18,20.6,8
+2024-08,Lakeside,Outdoor Gear,741,$50219.98,39.6,13
+2024-08,Lakeside,Home Goods,737,$30673.04,44.8,13
+2024-08,Lakeside,Fitness,352,$18216.60,38.1,10
+2024-08,Lakeside,Electronics,245,$52365.50,20.7,19
+2024-08,Mesa,Outdoor Gear,626,$42585.18,39.0,12
+2024-08,Mesa,Home Goods,707,$29343.21,41.1,27
+2024-08,Mesa,Fitness,293,$16458.02,40.2,17
+2024-08,Mesa,Electronics,243,$51857.82,23.7,14
+2024-08,Pinecrest,Outdoor Gear,615,$43342.10,33.0,19
+2024-08,Pinecrest,Home Goods,542,$23749.01,47.8,13
+2024-08,Pinecrest,Fitness,305,$15650.42,40.0,13
+2024-08,Pinecrest,Electronics,220,$45166.51,21.9,17
+2024-08,Redrock,Outdoor Gear,781,$52925.46,38.5,43
+2024-08,Redrock,Home Goods,782,$33128.60,45.4,15
+2024-08,Redrock,Fitness,353,$19921.50,38.1,13
+2024-08,Redrock,Electronics,257,$52424.01,21.7,20
+2024-08,Bayview,Outdoor Gear,976,$70244.33,39.0,28
+2024-08,Bayview,Home Goods,855,$36989.35,43.1,29
+2024-08,Bayview,Fitness,410,$23996.81,41.0,30
+2024-08,Bayview,Electronics,300,$63315.48,20.9,11
+2024-08,Goldfield,Outdoor Gear,424,$29083.15,39.6,11
+2024-08,Goldfield,Home Goods,497,$21866.47,48.5,33
+2024-08,Goldfield,Fitness,219,$12397.30,41.9,12
+2024-08,Goldfield,Electronics,166,$34829.25,24.9,13
+2024-09,North Coast,Outdoor Gear,880,$60379.29,40.1,33
+2024-09,North Coast,Home Goods,1002,$43659.00,42.4,21
+2024-09,North Coast,Fitness,654,$35312.74,40.7,31
+2024-09,North Coast,Electronics,282,$58998.62,25.2,13
+2024-09,Harbor,Outdoor Gear,590,$40423.34,37.3,13
+2024-09,Harbor,Home Goods,882,$37117.34,43.2,24
+2024-09,Harbor,Fitness,409,$22325.38,39.5,16
+2024-09,Harbor,Electronics,263,$55277.51,19.4,18
+2024-09,Summit,Outdoor Gear,2190,$149496.45,40.0,72
+2024-09,Summit,Home Goods,3107,$125097.14,45.8,61
+2024-09,Summit,Fitness,1517,$87442.89,42.1,69
+2024-09,Summit,Electronics,1009,$219103.85,25.4,73
+2024-09,Prairie,Outdoor Gear,488,$32870.42,41.9,22
+2024-09,Prairie,Home Goods,624,$25306.77,41.4,7
+2024-09,Prairie,Fitness,271,$14394.42,40.3,9
+2024-09,Prairie,Electronics,205,$41748.99,20.6,8
+2024-09,Lakeside,Outdoor Gear,510,$34655.55,37.8,12
+2024-09,Lakeside,Home Goods,709,$30044.50,42.3,18
+2024-09,Lakeside,Fitness,340,$18574.80,41.7,14
+2024-09,Lakeside,Electronics,232,$46247.40,25.7,10
+2024-09,Mesa,Outdoor Gear,502,$33109.45,40.3,22
+2024-09,Mesa,Home Goods,688,$27992.19,45.5,9
+2024-09,Mesa,Fitness,370,$20707.65,41.0,16
+2024-09,Mesa,Electronics,201,$44328.98,19.7,16
+2024-09,Pinecrest,Outdoor Gear,434,$29726.89,36.9,18
+2024-09,Pinecrest,Home Goods,580,$23658.95,40.9,28
+2024-09,Pinecrest,Fitness,319,$16994.73,39.9,14
+2024-09,Pinecrest,Electronics,211,$44271.67,19.3,10
+2024-09,Redrock,Outdoor Gear,548,$38289.52,35.5,15
+2024-09,Redrock,Home Goods,800,$32851.04,40.2,14
+2024-09,Redrock,Fitness,418,$22780.58,39.9,15
+2024-09,Redrock,Electronics,242,$49358.09,20.3,13
+2024-09,Bayview,Outdoor Gear,615,$42671.84,37.2,32
+2024-09,Bayview,Home Goods,821,$34116.20,46.1,24
+2024-09,Bayview,Fitness,501,$27282.14,40.0,16
+2024-09,Bayview,Electronics,326,$65813.42,18.7,23
+2024-09,Goldfield,Outdoor Gear,347,$22741.95,36.7,7
+2024-09,Goldfield,Home Goods,438,$18279.16,41.4,10
+2024-09,Goldfield,Fitness,265,$14447.95,37.5,6
+2024-09,Goldfield,Electronics,170,$34500.76,22.8,12
+2024-10,North Coast,Outdoor Gear,682,$47609.90,40.3,20
+2024-10,North Coast,Home Goods,1004,$42160.50,40.6,27
+2024-10,North Coast,Fitness,456,$25109.04,38.1,11
+2024-10,North Coast,Electronics,374,$79436.63,21.7,25
+2024-10,Harbor,Outdoor Gear,471,$31834.72,38.4,12
+2024-10,Harbor,Home Goods,1116,$44908.46,45.2,21
+2024-10,Harbor,Fitness,485,$27098.00,39.3,22
+2024-10,Harbor,Electronics,312,$67763.76,20.8,17
+2024-10,Summit,Outdoor Gear,1771,$124943.68,38.9,56
+2024-10,Summit,Home Goods,3405,$141296.65,45.6,60
+2024-10,Summit,Fitness,1653,$92654.20,44.3,80
+2024-10,Summit,Electronics,1234,$256612.48,24.6,59
+2024-10,Prairie,Outdoor Gear,399,$28249.73,37.0,9
+2024-10,Prairie,Home Goods,645,$27149.60,48.2,8
+2024-10,Prairie,Fitness,304,$16641.33,42.4,13
+2024-10,Prairie,Electronics,196,$42026.17,21.8,17
+2024-10,Lakeside,Outdoor Gear,427,$28411.93,33.6,11
+2024-10,Lakeside,Home Goods,845,$34638.09,45.6,33
+2024-10,Lakeside,Fitness,362,$20207.83,43.3,8
+2024-10,Lakeside,Electronics,267,$55779.78,23.7,12
+2024-10,Mesa,Outdoor Gear,412,$27583.08,40.7,13
+2024-10,Mesa,Home Goods,764,$33784.08,45.7,25
+2024-10,Mesa,Fitness,405,$21231.32,39.6,13
+2024-10,Mesa,Electronics,252,$52758.82,19.2,13
+2024-10,Pinecrest,Outdoor Gear,356,$23926.92,37.4,11
+2024-10,Pinecrest,Home Goods,687,$28803.87,44.8,11
+2024-10,Pinecrest,Fitness,334,$18869.76,40.0,17
+2024-10,Pinecrest,Electronics,198,$41156.05,24.6,20
+2024-10,Redrock,Outdoor Gear,510,$33931.88,38.6,22
+2024-10,Redrock,Home Goods,807,$32666.99,47.3,26
+2024-10,Redrock,Fitness,435,$23576.29,43.1,27
+2024-10,Redrock,Electronics,262,$57781.32,21.2,13
+2024-10,Bayview,Outdoor Gear,485,$33248.72,38.9,14
+2024-10,Bayview,Home Goods,1049,$45978.12,45.7,26
+2024-10,Bayview,Fitness,515,$27909.55,45.2,19
+2024-10,Bayview,Electronics,326,$71504.76,20.4,21
+2024-10,Goldfield,Outdoor Gear,284,$20503.08,36.5,8
+2024-10,Goldfield,Home Goods,505,$21088.08,43.1,9
+2024-10,Goldfield,Fitness,230,$12391.96,38.0,8
+2024-10,Goldfield,Electronics,179,$38025.60,17.1,6
+2024-11,North Coast,Outdoor Gear,613,$43435.60,35.7,26
+2024-11,North Coast,Home Goods,1544,$64648.07,44.0,36
+2024-11,North Coast,Fitness,478,$25831.35,40.9,28
+2024-11,North Coast,Electronics,564,$120483.18,17.9,30
+2024-11,Harbor,Outdoor Gear,465,$31950.47,37.6,16
+2024-11,Harbor,Home Goods,1244,$52842.39,46.8,38
+2024-11,Harbor,Fitness,406,$22797.78,39.9,17
+2024-11,Harbor,Electronics,459,$100127.33,24.2,26
+2024-11,Summit,Outdoor Gear,1846,$125106.55,44.4,69
+2024-11,Summit,Home Goods,4678,$193387.07,48.2,173
+2024-11,Summit,Fitness,1501,$80444.24,44.7,58
+2024-11,Summit,Electronics,1826,$381103.77,27.1,139
+2024-11,Prairie,Outdoor Gear,343,$23312.70,32.7,9
+2024-11,Prairie,Home Goods,927,$39321.59,45.4,28
+2024-11,Prairie,Fitness,299,$16273.56,40.5,12
+2024-11,Prairie,Electronics,337,$69365.40,21.7,17
+2024-11,Lakeside,Outdoor Gear,456,$31353.40,37.2,12
+2024-11,Lakeside,Home Goods,1100,$48074.90,44.4,34
+2024-11,Lakeside,Fitness,400,$22747.01,37.6,11
+2024-11,Lakeside,Electronics,452,$91441.05,23.7,26
+2024-11,Mesa,Outdoor Gear,361,$23944.67,37.4,9
+2024-11,Mesa,Home Goods,958,$41596.90,42.9,15
+2024-11,Mesa,Fitness,322,$17153.39,41.0,17
+2024-11,Mesa,Electronics,403,$86150.93,23.9,48
+2024-11,Pinecrest,Outdoor Gear,303,$19219.55,35.6,10
+2024-11,Pinecrest,Home Goods,955,$38818.35,43.0,34
+2024-11,Pinecrest,Fitness,335,$18628.86,40.1,8
+2024-11,Pinecrest,Electronics,411,$85096.26,22.1,16
+2024-11,Redrock,Outdoor Gear,364,$25124.26,41.9,13
+2024-11,Redrock,Home Goods,1090,$47755.51,46.5,41
+2024-11,Redrock,Fitness,385,$20941.17,40.7,19
+2024-11,Redrock,Electronics,459,$99912.17,23.5,48
+2024-11,Bayview,Outdoor Gear,517,$34536.10,36.7,17
+2024-11,Bayview,Home Goods,1465,$60370.61,46.6,20
+2024-11,Bayview,Fitness,469,$25303.99,37.5,22
+2024-11,Bayview,Electronics,582,$125909.03,20.8,38
+2024-11,Goldfield,Outdoor Gear,242,$15684.37,34.9,7
+2024-11,Goldfield,Home Goods,735,$31148.44,44.8,18
+2024-11,Goldfield,Fitness,235,$12618.35,39.1,14
+2024-11,Goldfield,Electronics,246,$49960.32,21.7,12
+2024-12,North Coast,Outdoor Gear,647,$43930.50,38.6,23
+2024-12,North Coast,Home Goods,1601,$67299.43,46.5,34
+2024-12,North Coast,Fitness,442,$25126.73,37.9,17
+2024-12,North Coast,Electronics,722,$157013.97,20.4,50
+2024-12,Harbor,Outdoor Gear,496,$33547.18,38.9,20
+2024-12,Harbor,Home Goods,1418,$59046.84,46.9,25
+2024-12,Harbor,Fitness,356,$18736.99,41.6,27
+2024-12,Harbor,Electronics,520,$109650.45,20.6,42
+2024-12,Summit,Outdoor Gear,2083,$138237.67,38.7,44
+2024-12,Summit,Home Goods,6559,$263919.32,47.5,290
+2024-12,Summit,Fitness,1594,$84183.83,41.6,60
+2024-12,Summit,Electronics,2434,$545749.27,23.6,166
+2024-12,Prairie,Outdoor Gear,392,$27863.65,39.1,12
+2024-12,Prairie,Home Goods,1058,$48275.57,43.1,28
+2024-12,Prairie,Fitness,260,$14194.90,40.0,8
+2024-12,Prairie,Electronics,360,$76647.89,25.0,22
+2024-12,Lakeside,Outdoor Gear,429,$28465.49,37.5,23
+2024-12,Lakeside,Home Goods,1463,$61955.10,46.9,30
+2024-12,Lakeside,Fitness,346,$18856.91,39.9,18
+2024-12,Lakeside,Electronics,540,$112154.34,21.7,22
+2024-12,Mesa,Outdoor Gear,413,$28331.02,38.3,25
+2024-12,Mesa,Home Goods,1265,$52967.92,40.7,42
+2024-12,Mesa,Fitness,292,$16079.30,41.7,15
+2024-12,Mesa,Electronics,396,$83277.22,21.9,25
+2024-12,Pinecrest,Outdoor Gear,393,$27616.15,36.2,16
+2024-12,Pinecrest,Home Goods,979,$41537.62,45.0,25
+2024-12,Pinecrest,Fitness,256,$13894.51,41.7,13
+2024-12,Pinecrest,Electronics,389,$80968.44,25.7,18
+2024-12,Redrock,Outdoor Gear,472,$31599.19,38.6,19
+2024-12,Redrock,Home Goods,1350,$58591.94,41.8,32
+2024-12,Redrock,Fitness,295,$16925.93,41.6,7
+2024-12,Redrock,Electronics,485,$105321.92,28.8,52
+2024-12,Bayview,Outdoor Gear,591,$40271.15,38.4,15
+2024-12,Bayview,Home Goods,1569,$64638.43,45.4,78
+2024-12,Bayview,Fitness,433,$24442.24,40.2,18
+2024-12,Bayview,Electronics,580,$121431.90,22.3,35
+2024-12,Goldfield,Outdoor Gear,265,$17699.73,37.3,10
+2024-12,Goldfield,Home Goods,955,$40656.69,44.0,26
+2024-12,Goldfield,Fitness,194,$11082.59,44.2,5
+2024-12,Goldfield,Electronics,300,$60507.62,21.1,14
+2025-01,North Coast,Outdoor Gear,393,$27602.30,37.5,8
+2025-01,North Coast,Home Goods,773,$31810.66,42.6,14
+2025-01,North Coast,Fitness,1155,$64102.70,43.0,26
+2025-01,North Coast,Electronics,308,$60134.58,22.8,17
+2025-01,Harbor,Outdoor Gear,314,$21308.08,41.7,8
+2025-01,Harbor,Home Goods,683,$27677.87,40.5,17
+2025-01,Harbor,Fitness,773,$42465.38,38.0,41
+2025-01,Harbor,Electronics,274,$59832.88,22.6,28
+2025-01,Summit,Outdoor Gear,1455,$98354.43,40.3,37
+2025-01,Summit,Home Goods,2937,$118065.64,46.9,110
+2025-01,Summit,Fitness,3760,$208381.69,44.3,101
+2025-01,Summit,Electronics,1127,$245762.67,24.7,109
+2025-01,Prairie,Outdoor Gear,214,$14783.85,35.6,7
+2025-01,Prairie,Home Goods,427,$18242.15,48.4,10
+2025-01,Prairie,Fitness,605,$32284.42,42.1,40
+2025-01,Prairie,Electronics,171,$36313.72,22.1,11
+2025-01,Lakeside,Outdoor Gear,322,$22234.74,37.4,9
+2025-01,Lakeside,Home Goods,642,$26838.94,42.0,12
+2025-01,Lakeside,Fitness,776,$42206.82,44.6,36
+2025-01,Lakeside,Electronics,245,$51499.22,24.4,17
+2025-01,Mesa,Outdoor Gear,271,$18425.48,34.6,14
+2025-01,Mesa,Home Goods,580,$25168.73,45.1,15
+2025-01,Mesa,Fitness,709,$39352.70,42.5,29
+2025-01,Mesa,Electronics,201,$42902.83,21.2,12
+2025-01,Pinecrest,Outdoor Gear,210,$14351.02,42.1,5
+2025-01,Pinecrest,Home Goods,523,$21943.13,42.2,10
+2025-01,Pinecrest,Fitness,620,$34865.52,41.5,42
+2025-01,Pinecrest,Electronics,173,$35743.68,20.8,13
+2025-01,Redrock,Outdoor Gear,285,$19470.54,39.1,8
+2025-01,Redrock,Home Goods,663,$28348.86,42.9,18
+2025-01,Redrock,Fitness,757,$42528.03,40.5,31
+2025-01,Redrock,Electronics,208,$43983.51,20.7,18
+2025-01,Bayview,Outdoor Gear,370,$25508.25,37.6,9
+2025-01,Bayview,Home Goods,699,$29009.96,46.1,28
+2025-01,Bayview,Fitness,874,$50148.60,41.5,22
+2025-01,Bayview,Electronics,294,$60474.48,23.0,13
+2025-01,Goldfield,Outdoor Gear,178,$12234.07,36.3,5
+2025-01,Goldfield,Home Goods,405,$16487.10,43.6,6
+2025-01,Goldfield,Fitness,589,$31925.42,42.8,15
+2025-01,Goldfield,Electronics,132,$25931.80,20.6,7
+2025-02,North Coast,Outdoor Gear,477,$31817.03,37.1,37
+2025-02,North Coast,Home Goods,851,$36563.14,44.5,23
+2025-02,North Coast,Fitness,841,$47916.22,41.0,44
+2025-02,North Coast,Electronics,280,$61195.83,18.8,20
+2025-02,Harbor,Outdoor Gear,330,$23289.18,38.6,9
+2025-02,Harbor,Home Goods,591,$24353.67,44.2,16
+2025-02,Harbor,Fitness,717,$37927.79,39.2,42
+2025-02,Harbor,Electronics,237,$50660.92,16.5,16
+2025-02,Summit,Outdoor Gear,1634,$110980.67,44.5,67
+2025-02,Summit,Home Goods,2562,$107798.56,45.3,81
+2025-02,Summit,Fitness,2853,$156448.42,44.5,99
+2025-02,Summit,Electronics,1053,$207590.35,25.7,43
+2025-02,Prairie,Outdoor Gear,263,$17980.86,34.8,9
+2025-02,Prairie,Home Goods,535,$22503.43,45.2,20
+2025-02,Prairie,Fitness,416,$23896.67,42.2,14
+2025-02,Prairie,Electronics,140,$28662.69,20.8,11
+2025-02,Lakeside,Outdoor Gear,327,$22961.87,40.1,13
+2025-02,Lakeside,Home Goods,553,$22074.77,46.2,18
+2025-02,Lakeside,Fitness,637,$34492.56,44.6,34
+2025-02,Lakeside,Electronics,166,$34553.02,21.0,5
+2025-02,Mesa,Outdoor Gear,281,$19003.51,39.5,8
+2025-02,Mesa,Home Goods,518,$22871.72,41.8,13
+2025-02,Mesa,Fitness,642,$36211.18,42.6,27
+2025-02,Mesa,Electronics,195,$40719.21,21.2,6
+2025-02,Pinecrest,Outdoor Gear,276,$18768.45,38.1,7
+2025-02,Pinecrest,Home Goods,472,$21192.38,44.8,15
+2025-02,Pinecrest,Fitness,485,$28380.89,38.9,16
+2025-02,Pinecrest,Electronics,171,$34468.95,24.2,6
+2025-02,Redrock,Outdoor Gear,296,$19711.27,37.6,13
+2025-02,Redrock,Home Goods,528,$22765.29,42.2,11
+2025-02,Redrock,Fitness,666,$36676.01,39.3,19
+2025-02,Redrock,Electronics,176,$39740.79,20.0,8
+2025-02,Bayview,Outdoor Gear,441,$30554.14,37.4,16
+2025-02,Bayview,Home Goods,757,$31004.72,45.6,21
+2025-02,Bayview,Fitness,801,$43060.80,41.9,27
+2025-02,Bayview,Electronics,263,$53274.35,23.0,12
+2025-02,Goldfield,Outdoor Gear,193,$13368.42,40.3,10
+2025-02,Goldfield,Home Goods,354,$14657.16,45.6,4
+2025-02,Goldfield,Fitness,378,$20946.50,39.1,24
+2025-02,Goldfield,Electronics,121,$25364.89,21.4,8
+2025-03,North Coast,Outdoor Gear,579,$38630.02,40.8,15
+2025-03,North Coast,Home Goods,901,$36636.44,43.0,19
+2025-03,North Coast,Fitness,768,$41935.05,40.8,20
+2025-03,North Coast,Electronics,299,$61931.59,23.7,14
+2025-03,Harbor,Outdoor Gear,430,$29906.85,38.7,13
+2025-03,Harbor,Home Goods,662,$26479.95,47.4,14
+2025-03,Harbor,Fitness,542,$30505.93,38.2,21
+2025-03,Harbor,Electronics,228,$47437.66,22.3,19
+2025-03,Summit,Outdoor Gear,2212,$149688.47,45.6,98
+2025-03,Summit,Home Goods,3617,$152149.70,47.1,94
+2025-03,Summit,Fitness,2174,$116319.93,43.8,74
+2025-03,Summit,Electronics,1070,$228985.47,23.0,94
+2025-03,Prairie,Outdoor Gear,345,$22117.04,34.1,8
+2025-03,Prairie,Home Goods,539,$21588.02,45.4,15
+2025-03,Prairie,Fitness,432,$22307.06,36.1,20
+2025-03,Prairie,Electronics,172,$33655.86,22.6,8
+2025-03,Lakeside,Outdoor Gear,403,$26864.88,39.3,10
+2025-03,Lakeside,Home Goods,735,$30753.62,43.9,24
+2025-03,Lakeside,Fitness,557,$29621.79,39.8,17
+2025-03,Lakeside,Electronics,245,$50606.99,25.4,17
+2025-03,Mesa,Outdoor Gear,412,$28438.64,37.2,18
+2025-03,Mesa,Home Goods,678,$27496.71,45.1,23
+2025-03,Mesa,Fitness,472,$26472.50,42.5,24
+2025-03,Mesa,Electronics,187,$40257.40,22.6,16
+2025-03,Pinecrest,Outdoor Gear,313,$20342.12,39.9,8
+2025-03,Pinecrest,Home Goods,570,$23563.83,42.9,16
+2025-03,Pinecrest,Fitness,377,$20347.02,40.5,27
+2025-03,Pinecrest,Electronics,165,$35721.59,23.1,11
+2025-03,Redrock,Outdoor Gear,521,$37167.32,38.0,15
+2025-03,Redrock,Home Goods,742,$31807.42,42.0,16
+2025-03,Redrock,Fitness,582,$32817.39,39.0,24
+2025-03,Redrock,Electronics,196,$39891.92,22.5,10
+2025-03,Bayview,Outdoor Gear,469,$31159.44,40.7,12
+2025-03,Bayview,Home Goods,891,$38713.19,43.3,23
+2025-03,Bayview,Fitness,556,$30920.37,42.1,28
+2025-03,Bayview,Electronics,292,$60977.47,24.2,22
+2025-03,Goldfield,Outdoor Gear,258,$18430.22,40.4,6
+2025-03,Goldfield,Home Goods,420,$16947.68,40.3,7
+2025-03,Goldfield,Fitness,335,$18240.49,42.4,24
+2025-03,Goldfield,Electronics,124,$25755.34,21.6,7
+2025-04,North Coast,Outdoor Gear,810,$55292.15,37.2,18
+2025-04,North Coast,Home Goods,1047,$44100.81,46.7,40
+2025-04,North Coast,Fitness,522,$28886.49,40.1,29
+2025-04,North Coast,Electronics,376,$78543.99,19.5,20
+2025-04,Harbor,Outdoor Gear,540,$36900.74,38.3,25
+2025-04,Harbor,Home Goods,760,$31017.57,41.8,15
+2025-04,Harbor,Fitness,469,$25634.09,42.5,24
+2025-04,Harbor,Electronics,234,$48075.95,23.0,13
+2025-04,Summit,Outdoor Gear,3088,$209468.93,40.0,75
+2025-04,Summit,Home Goods,3816,$168758.72,45.4,63
+2025-04,Summit,Fitness,2252,$128843.74,42.8,78
+2025-04,Summit,Electronics,1168,$245782.48,27.8,47
+2025-04,Prairie,Outdoor Gear,375,$25337.74,39.2,13
+2025-04,Prairie,Home Goods,462,$18820.26,45.8,14
+2025-04,Prairie,Fitness,285,$15473.45,40.0,11
+2025-04,Prairie,Electronics,137,$29166.12,23.0,6
+2025-04,Lakeside,Outdoor Gear,523,$35472.60,39.8,17
+2025-04,Lakeside,Home Goods,678,$28256.87,42.0,32
+2025-04,Lakeside,Fitness,497,$28664.84,38.3,19
+2025-04,Lakeside,Electronics,212,$42492.86,21.9,21
+2025-04,Mesa,Outdoor Gear,452,$30033.45,37.6,20
+2025-04,Mesa,Home Goods,815,$33988.54,47.1,15
+2025-04,Mesa,Fitness,454,$25750.86,39.5,14
+2025-04,Mesa,Electronics,222,$48268.46,22.2,11
+2025-04,Pinecrest,Outdoor Gear,462,$31293.55,37.0,20
+2025-04,Pinecrest,Home Goods,595,$24883.97,41.9,14
+2025-04,Pinecrest,Fitness,391,$22200.38,43.7,24
+2025-04,Pinecrest,Electronics,181,$36837.95,21.9,17
+2025-04,Redrock,Outdoor Gear,593,$39073.85,32.4,21
+2025-04,Redrock,Home Goods,676,$28811.43,46.3,17
+2025-04,Redrock,Fitness,393,$21786.93,43.4,14
+2025-04,Redrock,Electronics,252,$52546.69,21.0,14
+2025-04,Bayview,Outdoor Gear,711,$47449.23,37.6,32
+2025-04,Bayview,Home Goods,797,$33064.30,42.2,10
+2025-04,Bayview,Fitness,518,$28172.68,44.0,19
+2025-04,Bayview,Electronics,314,$69155.04,21.5,21
+2025-04,Goldfield,Outdoor Gear,351,$22967.56,40.1,4
+2025-04,Goldfield,Home Goods,440,$18119.32,39.4,11
+2025-04,Goldfield,Fitness,326,$17946.88,43.4,16
+2025-04,Goldfield,Electronics,152,$31121.01,23.9,10
+2025-05,North Coast,Outdoor Gear,894,$58006.96,37.5,16
+2025-05,North Coast,Home Goods,1001,$43975.24,42.3,47
+2025-05,North Coast,Fitness,667,$36761.41,41.7,34
+2025-05,North Coast,Electronics,339,$71411.06,22.2,21
+2025-05,Harbor,Outdoor Gear,697,$48351.12,40.6,13
+2025-05,Harbor,Home Goods,946,$41008.36,42.4,27
+2025-05,Harbor,Fitness,422,$23948.91,42.3,16
+2025-05,Harbor,Electronics,257,$53065.90,20.4,12
+2025-05,Summit,Outdoor Gear,3873,$269502.19,39.9,107
+2025-05,Summit,Home Goods,3703,$160251.44,47.7,113
+2025-05,Summit,Fitness,2417,$139548.32,38.2,124
+2025-05,Summit,Electronics,1447,$298382.14,27.2,89
+2025-05,Prairie,Outdoor Gear,541,$38593.27,36.6,8
+2025-05,Prairie,Home Goods,672,$28598.11,44.3,20
+2025-05,Prairie,Fitness,364,$19733.78,43.8,12
+2025-05,Prairie,Electronics,207,$41963.03,21.8,9
+2025-05,Lakeside,Outdoor Gear,649,$46320.14,35.6,25
+2025-05,Lakeside,Home Goods,763,$32081.23,43.8,17
+2025-05,Lakeside,Fitness,465,$24262.22,39.6,17
+2025-05,Lakeside,Electronics,203,$42454.66,21.3,8
+2025-05,Mesa,Outdoor Gear,605,$41213.36,34.4,13
+2025-05,Mesa,Home Goods,779,$32131.36,43.3,24
+2025-05,Mesa,Fitness,428,$22791.00,40.2,13
+2025-05,Mesa,Electronics,220,$47125.96,22.1,19
+2025-05,Pinecrest,Outdoor Gear,609,$40259.16,38.5,25
+2025-05,Pinecrest,Home Goods,666,$28086.39,43.2,19
+2025-05,Pinecrest,Fitness,330,$17574.56,41.3,11
+2025-05,Pinecrest,Electronics,220,$45773.99,22.0,12
+2025-05,Redrock,Outdoor Gear,716,$47622.37,43.2,21
+2025-05,Redrock,Home Goods,696,$29368.76,43.5,21
+2025-05,Redrock,Fitness,388,$21476.40,43.1,13
+2025-05,Redrock,Electronics,256,$57097.84,21.8,12
+2025-05,Bayview,Outdoor Gear,801,$54471.56,38.1,21
+2025-05,Bayview,Home Goods,943,$38982.55,43.1,22
+2025-05,Bayview,Fitness,595,$32505.66,38.6,16
+2025-05,Bayview,Electronics,299,$65252.36,23.8,39
+2025-05,Goldfield,Outdoor Gear,439,$29951.34,35.2,14
+2025-05,Goldfield,Home Goods,505,$19888.39,42.9,20
+2025-05,Goldfield,Fitness,259,$13899.67,40.9,9
+2025-05,Goldfield,Electronics,150,$32819.88,19.1,11
+2025-06,North Coast,Outdoor Gear,1074,$71114.71,37.6,19
+2025-06,North Coast,Home Goods,1046,$44854.55,41.7,18
+2025-06,North Coast,Fitness,557,$31244.44,39.7,20
+2025-06,North Coast,Electronics,324,$68645.25,22.7,18
+2025-06,Harbor,Outdoor Gear,910,$59878.78,41.7,25
+2025-06,Harbor,Home Goods,820,$34509.74,44.7,15
+2025-06,Harbor,Fitness,383,$21140.36,36.1,17
+2025-06,Harbor,Electronics,243,$52792.61,19.6,11
+2025-06,Summit,Outdoor Gear,5020,$325372.23,43.4,133
+2025-06,Summit,Home Goods,4276,$189238.02,45.8,98
+2025-06,Summit,Fitness,2122,$119953.02,43.0,79
+2025-06,Summit,Electronics,1227,$261174.34,23.7,58
+2025-06,Prairie,Outdoor Gear,618,$41989.95,38.2,12
+2025-06,Prairie,Home Goods,517,$21397.79,43.8,16
+2025-06,Prairie,Fitness,297,$15670.15,41.8,13
+2025-06,Prairie,Electronics,176,$35765.73,23.8,8
+2025-06,Lakeside,Outdoor Gear,989,$69210.47,38.0,34
+2025-06,Lakeside,Home Goods,781,$32965.82,42.2,20
+2025-06,Lakeside,Fitness,469,$25409.39,40.3,19
+2025-06,Lakeside,Electronics,278,$56836.87,21.3,18
+2025-06,Mesa,Outdoor Gear,681,$45545.96,38.1,18
+2025-06,Mesa,Home Goods,604,$26080.39,46.1,14
+2025-06,Mesa,Fitness,393,$21778.59,40.7,21
+2025-06,Mesa,Electronics,209,$43760.97,23.9,15
+2025-06,Pinecrest,Outdoor Gear,574,$38783.93,36.8,16
+2025-06,Pinecrest,Home Goods,637,$27163.17,42.1,14
+2025-06,Pinecrest,Fitness,310,$16711.97,42.2,18
+2025-06,Pinecrest,Electronics,209,$45355.18,18.7,24
+2025-06,Redrock,Outdoor Gear,856,$58348.63,39.7,29
+2025-06,Redrock,Home Goods,649,$27454.45,42.6,11
+2025-06,Redrock,Fitness,378,$21242.69,38.7,17
+2025-06,Redrock,Electronics,269,$58319.70,22.6,19
+2025-06,Bayview,Outdoor Gear,1151,$80832.57,38.9,59
+2025-06,Bayview,Home Goods,962,$39313.21,42.8,23
+2025-06,Bayview,Fitness,434,$24793.93,35.5,16
+2025-06,Bayview,Electronics,294,$60978.19,23.3,35
+2025-06,Goldfield,Outdoor Gear,492,$32260.86,34.5,9
+2025-06,Goldfield,Home Goods,426,$18564.60,43.9,10
+2025-06,Goldfield,Fitness,285,$16280.68,35.4,11
+2025-06,Goldfield,Electronics,143,$30156.68,22.8,4
+2025-07,North Coast,Outdoor Gear,1231,$85917.41,33.0,28
+2025-07,North Coast,Home Goods,945,$38181.02,43.4,18
+2025-07,North Coast,Fitness,505,$26891.39,40.7,27
+2025-07,North Coast,Electronics,348,$68387.27,21.6,15
+2025-07,Harbor,Outdoor Gear,899,$61006.19,36.8,22
+2025-07,Harbor,Home Goods,719,$29137.86,46.2,23
+2025-07,Harbor,Fitness,443,$24568.30,40.4,32
+2025-07,Harbor,Electronics,249,$53176.65,22.3,18
+2025-07,Summit,Outdoor Gear,4593,$333879.15,38.7,149
+2025-07,Summit,Home Goods,4323,$184575.11,44.9,133
+2025-07,Summit,Fitness,2450,$135665.52,40.3,112
+2025-07,Summit,Electronics,1369,$284587.20,22.8,101
+2025-07,Prairie,Outdoor Gear,677,$46283.76,40.0,28
+2025-07,Prairie,Home Goods,518,$21557.74,45.6,16
+2025-07,Prairie,Fitness,281,$14901.58,38.4,5
+2025-07,Prairie,Electronics,197,$42068.49,22.1,13
+2025-07,Lakeside,Outdoor Gear,824,$55753.09,39.5,28
+2025-07,Lakeside,Home Goods,801,$34191.97,42.5,15
+2025-07,Lakeside,Fitness,410,$23504.41,43.4,10
+2025-07,Lakeside,Electronics,259,$55916.19,21.4,27
+2025-07,Mesa,Outdoor Gear,753,$50167.95,37.6,26
+2025-07,Mesa,Home Goods,666,$27968.47,44.7,24
+2025-07,Mesa,Fitness,374,$19436.37,38.9,22
+2025-07,Mesa,Electronics,220,$45683.32,20.1,22
+2025-07,Pinecrest,Outdoor Gear,720,$48453.33,35.3,21
+2025-07,Pinecrest,Home Goods,544,$21952.90,42.8,16
+2025-07,Pinecrest,Fitness,304,$16400.10,40.2,12
+2025-07,Pinecrest,Electronics,211,$45745.11,22.6,22
+2025-07,Redrock,Outdoor Gear,972,$67057.84,34.9,29
+2025-07,Redrock,Home Goods,740,$30116.11,43.9,10
+2025-07,Redrock,Fitness,323,$17416.99,39.8,20
+2025-07,Redrock,Electronics,244,$50013.75,22.5,12
+2025-07,Bayview,Outdoor Gear,1152,$78034.35,32.4,19
+2025-07,Bayview,Home Goods,867,$37556.27,43.1,13
+2025-07,Bayview,Fitness,433,$23108.25,41.0,20
+2025-07,Bayview,Electronics,266,$57126.13,23.4,20
+2025-07,Goldfield,Outdoor Gear,591,$40039.15,37.3,20
+2025-07,Goldfield,Home Goods,417,$17391.23,46.2,13
+2025-07,Goldfield,Fitness,241,$13023.30,40.9,12
+2025-07,Goldfield,Electronics,154,$31894.97,23.2,11
+2025-08,North Coast,Outdoor Gear,1193,$78250.28,38.0,29
+2025-08,North Coast,Home Goods,1041,$42063.55,48.2,23
+2025-08,North Coast,Fitness,568,$30564.05,41.5,20
+2025-08,North Coast,Electronics,319,$67348.35,22.2,27
+2025-08,Harbor,Outdoor Gear,838,$57428.10,39.4,12
+2025-08,Harbor,Home Goods,781,$34036.70,44.9,17
+2025-08,Harbor,Fitness,510,$26294.81,40.4,23
+2025-08,Harbor,Electronics,256,$53826.89,22.4,22
+2025-08,Summit,Outdoor Gear,5004,$342181.42,42.5,78
+2025-08,Summit,Home Goods,4336,$181441.05,45.6,127
+2025-08,Summit,Fitness,2163,$120498.79,44.1,56
+2025-08,Summit,Electronics,1335,$286911.25,26.0,191
+2025-08,Prairie,Outdoor Gear,584,$38499.58,38.8,12
+2025-08,Prairie,Home Goods,542,$20470.37,46.2,13
+2025-08,Prairie,Fitness,288,$16179.70,37.5,13
+2025-08,Prairie,Electronics,191,$40811.30,20.5,14
+2025-08,Lakeside,Outdoor Gear,848,$61333.06,38.0,30
+2025-08,Lakeside,Home Goods,915,$39566.96,44.7,17
+2025-08,Lakeside,Fitness,350,$18289.37,41.2,13
+2025-08,Lakeside,Electronics,249,$50604.86,16.8,13
+2025-08,Mesa,Outdoor Gear,803,$51355.01,37.7,30
+2025-08,Mesa,Home Goods,729,$31749.47,44.3,24
+2025-08,Mesa,Fitness,354,$18659.86,44.1,10
+2025-08,Mesa,Electronics,238,$50823.96,24.4,16
+2025-08,Pinecrest,Outdoor Gear,624,$42934.70,36.0,20
+2025-08,Pinecrest,Home Goods,597,$24588.90,45.3,14
+2025-08,Pinecrest,Fitness,312,$17548.75,42.5,16
+2025-08,Pinecrest,Electronics,239,$53003.00,21.0,21
+2025-08,Redrock,Outdoor Gear,779,$52200.07,37.9,30
+2025-08,Redrock,Home Goods,774,$31647.92,46.6,14
+2025-08,Redrock,Fitness,407,$23734.60,38.0,20
+2025-08,Redrock,Electronics,275,$57490.82,23.4,14
+2025-08,Bayview,Outdoor Gear,1017,$67958.25,37.2,50
+2025-08,Bayview,Home Goods,1000,$41856.76,43.2,31
+2025-08,Bayview,Fitness,459,$24028.46,42.5,19
+2025-08,Bayview,Electronics,332,$71440.08,20.3,15
+2025-08,Goldfield,Outdoor Gear,558,$37999.42,37.4,15
+2025-08,Goldfield,Home Goods,442,$19278.23,44.9,12
+2025-08,Goldfield,Fitness,208,$11393.60,41.6,8
+2025-08,Goldfield,Electronics,169,$34544.74,23.7,10
+2025-09,North Coast,Outdoor Gear,937,$67244.79,37.3,25
+2025-09,North Coast,Home Goods,1095,$47744.14,44.8,30
+2025-09,North Coast,Fitness,751,$41727.73,42.7,36
+2025-09,North Coast,Electronics,335,$71356.15,23.0,19
+2025-09,Harbor,Outdoor Gear,692,$47921.48,35.9,16
+2025-09,Harbor,Home Goods,888,$37958.66,45.7,17
+2025-09,Harbor,Fitness,422,$22188.76,43.1,16
+2025-09,Harbor,Electronics,286,$61822.53,26.3,12
+2025-09,Summit,Outdoor Gear,3472,$233450.65,37.7,114
+2025-09,Summit,Home Goods,4737,$192570.19,47.5,108
+2025-09,Summit,Fitness,2252,$124570.03,40.9,133
+2025-09,Summit,Electronics,1458,$304302.48,23.8,72
+2025-09,Prairie,Outdoor Gear,498,$34452.03,40.2,8
+2025-09,Prairie,Home Goods,578,$23801.05,43.9,19
+2025-09,Prairie,Fitness,306,$16290.26,37.8,12
+2025-09,Prairie,Electronics,200,$41937.95,22.2,18
+2025-09,Lakeside,Outdoor Gear,640,$44852.71,39.4,12
+2025-09,Lakeside,Home Goods,842,$35832.25,47.8,14
+2025-09,Lakeside,Fitness,457,$26259.68,40.1,17
+2025-09,Lakeside,Electronics,271,$57133.42,23.5,14
+2025-09,Mesa,Outdoor Gear,612,$43180.25,33.7,21
+2025-09,Mesa,Home Goods,632,$25273.58,46.1,15
+2025-09,Mesa,Fitness,359,$20175.97,42.3,13
+2025-09,Mesa,Electronics,250,$51301.44,22.0,14
+2025-09,Pinecrest,Outdoor Gear,476,$34256.38,34.9,12
+2025-09,Pinecrest,Home Goods,656,$26626.30,42.7,12
+2025-09,Pinecrest,Fitness,329,$18502.08,41.4,9
+2025-09,Pinecrest,Electronics,222,$48479.86,19.5,13
+2025-09,Redrock,Outdoor Gear,654,$45135.93,40.1,13
+2025-09,Redrock,Home Goods,791,$32968.70,41.4,18
+2025-09,Redrock,Fitness,487,$28335.50,43.6,17
+2025-09,Redrock,Electronics,286,$58220.19,20.9,12
+2025-09,Bayview,Outdoor Gear,873,$58751.17,41.3,15
+2025-09,Bayview,Home Goods,1019,$42496.71,40.9,25
+2025-09,Bayview,Fitness,558,$29516.10,41.0,19
+2025-09,Bayview,Electronics,320,$65456.10,19.8,13
+2025-09,Goldfield,Outdoor Gear,404,$27231.03,38.8,12
+2025-09,Goldfield,Home Goods,475,$20189.29,48.0,10
+2025-09,Goldfield,Fitness,268,$14085.13,38.4,9
+2025-09,Goldfield,Electronics,194,$38368.12,20.3,8
+2025-10,North Coast,Outdoor Gear,649,$43619.56,37.6,21
+2025-10,North Coast,Home Goods,1257,$48783.50,46.0,32
+2025-10,North Coast,Fitness,484,$26360.81,39.0,19
+2025-10,North Coast,Electronics,381,$79487.54,21.0,18
+2025-10,Harbor,Outdoor Gear,498,$34052.13,37.8,10
+2025-10,Harbor,Home Goods,916,$40038.03,44.7,35
+2025-10,Harbor,Fitness,499,$26835.99,42.6,18
+2025-10,Harbor,Electronics,333,$67916.72,23.0,13
+2025-10,Summit,Outdoor Gear,3051,$202647.07,43.4,132
+2025-10,Summit,Home Goods,5303,$219316.47,45.5,134
+2025-10,Summit,Fitness,2319,$119520.14,45.3,138
+2025-10,Summit,Electronics,1688,$351042.08,24.0,108
+2025-10,Prairie,Outdoor Gear,405,$26450.73,37.7,16
+2025-10,Prairie,Home Goods,611,$25744.80,43.9,15
+2025-10,Prairie,Fitness,301,$17046.42,39.0,11
+2025-10,Prairie,Electronics,201,$41769.13,25.7,7
+2025-10,Lakeside,Outdoor Gear,518,$36052.65,37.7,15
+2025-10,Lakeside,Home Goods,1042,$42464.07,43.7,25
+2025-10,Lakeside,Fitness,416,$22728.19,40.6,21
+2025-10,Lakeside,Electronics,331,$69158.20,20.1,21
+2025-10,Mesa,Outdoor Gear,443,$29835.48,38.5,14
+2025-10,Mesa,Home Goods,908,$37929.97,41.7,29
+2025-10,Mesa,Fitness,402,$21515.96,42.1,21
+2025-10,Mesa,Electronics,313,$65765.60,20.5,16
+2025-10,Pinecrest,Outdoor Gear,361,$24728.10,38.4,12
+2025-10,Pinecrest,Home Goods,738,$32211.06,44.3,15
+2025-10,Pinecrest,Fitness,336,$18359.22,42.0,17
+2025-10,Pinecrest,Electronics,251,$52084.89,21.4,16
+2025-10,Redrock,Outdoor Gear,443,$29988.73,36.0,10
+2025-10,Redrock,Home Goods,940,$36816.38,43.9,36
+2025-10,Redrock,Fitness,411,$23401.01,42.3,32
+2025-10,Redrock,Electronics,312,$69353.34,22.5,15
+2025-10,Bayview,Outdoor Gear,698,$49412.41,39.7,25
+2025-10,Bayview,Home Goods,1038,$43967.38,42.9,32
+2025-10,Bayview,Fitness,543,$30326.38,42.8,16
+2025-10,Bayview,Electronics,342,$74193.40,20.8,16
+2025-10,Goldfield,Outdoor Gear,344,$24621.87,38.1,7
+2025-10,Goldfield,Home Goods,592,$25228.04,43.2,12
+2025-10,Goldfield,Fitness,241,$13806.71,39.2,17
+2025-10,Goldfield,Electronics,185,$39274.13,24.8,12
+2025-11,North Coast,Outdoor Gear,567,$38068.54,35.8,20
+2025-11,North Coast,Home Goods,1609,$65630.41,45.5,58
+2025-11,North Coast,Fitness,570,$32423.95,41.5,17
+2025-11,North Coast,Electronics,713,$150007.79,20.6,53
+2025-11,Harbor,Outdoor Gear,484,$32134.87,37.0,10
+2025-11,Harbor,Home Goods,1213,$49891.21,43.9,25
+2025-11,Harbor,Fitness,470,$25930.14,42.2,28
+2025-11,Harbor,Electronics,454,$96532.87,20.5,26
+2025-11,Summit,Outdoor Gear,2660,$176718.69,39.6,82
+2025-11,Summit,Home Goods,7664,$328118.31,49.1,213
+2025-11,Summit,Fitness,2474,$137249.26,39.3,97
+2025-11,Summit,Electronics,2909,$613511.48,19.3,147
+2025-11,Prairie,Outdoor Gear,345,$25169.57,33.6,10
+2025-11,Prairie,Home Goods,945,$37437.10,44.1,21
+2025-11,Prairie,Fitness,291,$15816.23,42.3,12
+2025-11,Prairie,Electronics,336,$74165.82,21.0,43
+2025-11,Lakeside,Outdoor Gear,418,$29309.53,41.6,13
+2025-11,Lakeside,Home Goods,1269,$50124.69,47.1,38
+2025-11,Lakeside,Fitness,440,$23613.15,44.1,14
+2025-11,Lakeside,Electronics,456,$103182.54,23.9,19
+2025-11,Mesa,Outdoor Gear,401,$24122.47,38.8,16
+2025-11,Mesa,Home Goods,959,$40027.78,40.9,28
+2025-11,Mesa,Fitness,379,$19158.46,39.6,11
+2025-11,Mesa,Electronics,387,$82522.75,24.1,27
+2025-11,Pinecrest,Outdoor Gear,336,$22147.61,38.9,7
+2025-11,Pinecrest,Home Goods,930,$36840.08,39.9,36
+2025-11,Pinecrest,Fitness,320,$18016.80,41.0,13
+2025-11,Pinecrest,Electronics,350,$75969.04,18.9,11
+2025-11,Redrock,Outdoor Gear,394,$27166.79,40.8,15
+2025-11,Redrock,Home Goods,1073,$43670.06,44.5,27
+2025-11,Redrock,Fitness,403,$21619.30,41.4,12
+2025-11,Redrock,Electronics,505,$105603.30,23.9,38
+2025-11,Bayview,Outdoor Gear,564,$36825.65,42.5,14
+2025-11,Bayview,Home Goods,1545,$66227.09,45.6,43
+2025-11,Bayview,Fitness,498,$28535.46,38.5,20
+2025-11,Bayview,Electronics,608,$120849.94,19.9,28
+2025-11,Goldfield,Outdoor Gear,295,$20320.32,38.6,6
+2025-11,Goldfield,Home Goods,781,$31891.00,44.7,22
+2025-11,Goldfield,Fitness,284,$15818.35,36.6,10
+2025-11,Goldfield,Electronics,259,$54183.02,18.0,21
+2025-12,North Coast,Outdoor Gear,848,$59760.95,38.8,29
+2025-12,North Coast,Home Goods,2189,$91306.80,42.2,97
+2025-12,North Coast,Fitness,465,$24836.87,33.5,22
+2025-12,North Coast,Electronics,689,$146815.75,19.7,54
+2025-12,Harbor,Outdoor Gear,557,$37296.35,39.7,27
+2025-12,Harbor,Home Goods,1488,$62493.18,43.6,27
+2025-12,Harbor,Fitness,415,$23301.49,40.6,19
+2025-12,Harbor,Electronics,613,$127001.62,23.4,62
+2025-12,Summit,Outdoor Gear,2869,$197388.29,39.2,94
+2025-12,Summit,Home Goods,8860,$373450.76,45.8,263
+2025-12,Summit,Fitness,2252,$120732.78,46.4,115
+2025-12,Summit,Electronics,3272,$664065.16,23.8,162
+2025-12,Prairie,Outdoor Gear,373,$25147.21,37.2,12
+2025-12,Prairie,Home Goods,1039,$42526.99,40.8,50
+2025-12,Prairie,Fitness,267,$14749.25,43.6,18
+2025-12,Prairie,Electronics,433,$91713.36,24.2,18
+2025-12,Lakeside,Outdoor Gear,537,$36904.80,39.7,15
+2025-12,Lakeside,Home Goods,1641,$68642.52,42.4,53
+2025-12,Lakeside,Fitness,379,$19756.04,38.1,14
+2025-12,Lakeside,Electronics,587,$112545.00,17.2,49
+2025-12,Mesa,Outdoor Gear,508,$33319.05,36.1,25
+2025-12,Mesa,Home Goods,1429,$61448.01,46.3,44
+2025-12,Mesa,Fitness,319,$17641.79,37.6,20
+2025-12,Mesa,Electronics,482,$103130.09,21.3,23
+2025-12,Pinecrest,Outdoor Gear,451,$30299.87,37.4,10
+2025-12,Pinecrest,Home Goods,1094,$45106.32,43.4,21
+2025-12,Pinecrest,Fitness,270,$14694.75,42.9,9
+2025-12,Pinecrest,Electronics,472,$100213.10,16.6,29
+2025-12,Redrock,Outdoor Gear,539,$37524.48,39.3,12
+2025-12,Redrock,Home Goods,1736,$73659.94,46.3,29
+2025-12,Redrock,Fitness,388,$22280.01,43.7,11
+2025-12,Redrock,Electronics,543,$111226.00,22.7,36
+2025-12,Bayview,Outdoor Gear,676,$45268.08,39.6,21
+2025-12,Bayview,Home Goods,1932,$83028.62,45.2,42
+2025-12,Bayview,Fitness,464,$25559.08,44.6,32
+2025-12,Bayview,Electronics,692,$146632.65,22.4,31
+2025-12,Goldfield,Outdoor Gear,328,$23029.70,40.0,12
+2025-12,Goldfield,Home Goods,861,$36464.65,45.1,25
+2025-12,Goldfield,Fitness,208,$11141.09,41.8,7
+2025-12,Goldfield,Electronics,330,$70659.57,20.3,31

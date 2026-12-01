@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "module": "volume",
+  "name": "Cluster scan",
+  "source": {"type":"clusters","seed":7,"count":160},
+  "labelScale": 100,
+  "decimals": 0,
+  "markers": {"auto":2,"label":"CL-{letter} {value}"}
+}

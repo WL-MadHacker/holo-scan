@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "module": "contour",
+  "name": "Survey contours",
+  "source": {"type":"peaks","rows":22,"cols":41,"ripple":0.022,"peaks":[{"x":0.34,"y":0.44,"height":1,"spreadX":0.01,"spreadY":0.035},{"x":0.7,"y":0.7,"height":0.58,"spreadX":0.016,"spreadY":0.05},{"x":0.14,"y":0.78,"height":0.14,"spreadX":0.02,"spreadY":0.03}]},
+  "levels": 9,
+  "majorEvery": 3,
+  "scanRow": 12,
+  "markers": [{"row":9,"col":14,"label":"PK-A 100.0","style":"solid"},{"row":15,"col":28,"label":"PK-B 58.0","style":"outline"}]
+}

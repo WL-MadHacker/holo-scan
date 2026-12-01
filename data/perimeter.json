@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "module": "radar",
+  "name": "Perimeter sweep",
+  "range": 2,
+  "unit": "KM",
+  "rings": 4,
+  "sweep": 58,
+  "contacts": [
+    {"id":"T1","bearing":38,"range":1.42,"kind":"target","label":"{id} {range} KM"},
+    {"id":"T2","bearing":312,"range":0.86,"kind":"target","label":"{id} BRG {bearing}"},
+    {"id":"U1","bearing":96,"range":1.71,"kind":"unknown","label":"{id} UNKNOWN"},
+    {"id":"F1","bearing":182,"range":0.55,"kind":"friend"},
+    {"id":"F2","bearing":203,"range":0.74,"kind":"friend"},
+    {"bearing":140,"range":1.1},
+    {"bearing":152,"range":1.26},
+    {"bearing":261,"range":1.58},
+    {"bearing":18,"range":0.34},
+    {"bearing":70,"range":0.96}
+  ],
+  "sectors": [{"from":290,"to":335}]
+}

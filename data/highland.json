@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "module": "contour",
+  "name": "Highland survey",
+  "source": {"type":"noise","rows":30,"cols":48,"seed":21,"scale":0.6,"octaves":3},
+  "levels": 9,
+  "majorEvery": 3,
+  "markers": {"auto":2,"label":"SUMMIT {letter}"}
+}

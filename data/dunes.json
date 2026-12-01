@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "module": "terrain",
+  "name": "Dune sea",
+  "source": {"type":"noise","rows":24,"cols":48,"seed":5,"scale":0.45,"octaves":3,"falloff":0.18},
+  "relief": 0.3,
+  "labelScale": 100,
+  "decimals": 0,
+  "markers": {"auto":1,"label":"CREST {value} M"}
+}

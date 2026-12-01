@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "module": "radar",
+  "name": "Intercept",
+  "range": 40,
+  "unit": "NM",
+  "rings": 5,
+  "heading": 30,
+  "sweep": 300,
+  "decimals": 0,
+  "contacts": [
+    {"id":"BOGEY","bearing":14,"range":28,"kind":"target","label":"{id} {range} NM"},
+    {"id":"WING","bearing":210,"range":4,"kind":"friend","label":"{id}"},
+    {"id":"U3","bearing":62,"range":33,"kind":"unknown"},
+    {"id":"U4","bearing":75,"range":36,"kind":"unknown"},
+    {"bearing":330,"range":18},
+    {"bearing":120,"range":22}
+  ],
+  "sectors": [{"from":350,"to":40}]
+}

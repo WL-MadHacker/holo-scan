@@ -1,0 +1,21 @@
+{
+  "name": "holo-scan",
+  "version": "2.1.0",
+  "private": true,
+  "description": "A table-to-visualization engine and interactive browser demo with five animated instruments.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
+    "build": "node --disable-warning=ExperimentalWarning build.mjs",
+    "check": "tsc -p tsconfig.json && eslint src"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

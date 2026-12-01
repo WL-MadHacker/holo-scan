@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "module": "volume",
+  "name": "Helix probe",
+  "source": {"type":"helix","seed":3,"count":120,"turns":2.5},
+  "yaw": 20,
+  "pitch": 24,
+  "labelScale": 1200,
+  "decimals": 0,
+  "markers": {"auto":1,"label":"ALT {value} M"}
+}

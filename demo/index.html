@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Holo-Scan 2.1</title>
+<style>
+  /* One HUD console in two modes. SHOWCASE: drop a table, the mapper reads it and five instruments draw it.
+     CONSOLE: the module, preset and data editor page. The page wears the selected scheme: every colour
+     below is a token on :root, set from the renderer's theme by wearScheme. */
+  :root {
+    --void: #05080D;
+    --void-90: rgba(5, 8, 13, 0.9);
+    --panel: #0B1220;
+    --rule: #1C3966;
+    --dim: #4B88DD;
+    --ice: #9CC6FF;
+    --label: #BFD9FF;
+    --bright: #F2F7FF;
+    --k: 1;
+    --f-chrome: 'Press Start 2P', 'Courier New', monospace;
+    --f-data: 'VT323', 'Courier New', monospace;
+    --f-read: 'Handjet', 'VT323', 'Courier New', monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--void); }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--ice);
+    font-family: var(--f-data);
+    font-size: 18px;
+    line-height: 1.35;
+    padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .console { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+  .console > * { min-width: 0; }
+  #page[data-mode="showcase"] .only-console, #page[data-mode="console"] .only-showcase { display: none !important; }
+
+  .chrome { font-family: var(--f-chrome); font-size: 8px; line-height: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tab { background: var(--ice); color: var(--void); padding: 2px 8px; }
+  .leader { flex: 1 1 40px; min-width: 24px; border-top: 2px dotted var(--dim); }
+  .code { color: var(--label); }
+  .flag { border: 1px solid var(--ice); color: var(--bright); padding: 2px 8px; display: inline-flex; gap: 6px; align-items: center; }
+  .flag::before { content: ""; width: 4px; height: 4px; background: currentColor; }
+  .flag.live { background: var(--bright); color: var(--void); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flag.live::before { animation: blink 1s steps(2, start) infinite; }
+    .cursor, .ro-cursor { animation: cursor-blink 0.5s steps(1) infinite; }
+  }
+  @keyframes blink { to { visibility: hidden; } }
+  @keyframes cursor-blink { 50% { visibility: hidden; } }
+  .modes { display: inline-flex; gap: 6px; }
+  .modes button { min-height: 28px; padding: 6px 8px; }
+
+  h1 { margin: 0; font-family: var(--f-chrome); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: 0.04em; color: var(--bright); text-wrap: balance; }
+  .lede { margin: 6px 0 0; max-width: 64ch; color: var(--ice); }
+  .source { margin: 0; min-height: 12px; color: var(--bright); overflow-wrap: anywhere; }
+  .source.settled { color: var(--label); }
+
+  /* Input bar: one row in a dashed box; the whole page takes a drop. */
+  .dropzone { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; border: 1px dashed var(--rule); background: var(--void); }
+  .dropzone:hover, .dropzone:focus-within { border-color: var(--ice); }
+  .dz-title { color: var(--bright); }
+  .dz-hint { margin: 0; flex: 1 1 220px; color: var(--label); }
+  .dropzone[aria-disabled="true"] .dz-title { color: var(--label); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; white-space: nowrap; }
+  .status { min-height: 1.35em; color: var(--ice); margin: 0; }
+  .status[data-level="error"] { background: var(--bright); color: var(--void); padding: 0 6px; }
+
+  /* Modules: bracket corners, and chrome sized by --k so HTML type matches the canvas type. */
+  .module { position: relative; border: 1px solid var(--rule); background: var(--void); padding: 12px; display: grid; gap: 10px; }
+  .module::before, .module::after, .tile::before, .tile::after, .drop-frame::before, .drop-frame::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--ice); pointer-events: none; }
+  .module::before, .tile::before, .drop-frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .module::after, .tile::after, .drop-frame::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .hero { gap: calc(8px * var(--k)); }
+  .hero > .bar, .hero .foot, .hero .legend { font-size: calc(8px * var(--k)); line-height: calc(12px * var(--k)); }
+  .hero > .bar { gap: calc(6px * var(--k)) calc(12px * var(--k)); }
+  .hero > .bar .tab { padding: calc(2px * var(--k)) calc(8px * var(--k)); white-space: nowrap; overflow: hidden; max-width: 100%; }
+  .hero > .bar .leader { flex-basis: calc(40px * var(--k)); min-width: calc(12px * var(--k)); border-top-width: calc(2px * var(--k)); }
+  .hero > .bar .code { white-space: nowrap; }
+  button.mini { min-height: 0; flex: none; font-size: max(8px, calc(8px * var(--k))); line-height: 1.5; padding: calc(2px * var(--k)) calc(6px * var(--k)); }
+  .screen-box { display: block; min-width: 0; }
+  .screen { position: relative; display: block; width: 100%; aspect-ratio: 640 / 380; margin: 0 auto; background: var(--void); overflow: hidden; }
+  .screen canvas { display: block; width: 100%; height: 100%; }
+  .screen.pending canvas { visibility: hidden; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(4px * var(--k)) calc(16px * var(--k)); color: var(--label); }
+  .foot-left { display: flex; flex-wrap: wrap; gap: calc(4px * var(--k)) calc(16px * var(--k)); }
+  .cap { display: inline-flex; align-items: center; gap: calc(6px * var(--k)); white-space: nowrap; }
+  .sw { display: inline-block; flex: none; width: calc(12px * var(--k)); height: calc(2px * var(--k)); background: var(--ice); }
+  .sw.bright { background: var(--bright); }
+  .foot-axes { color: var(--ice); overflow-wrap: anywhere; }
+  .legend { display: flex; flex-wrap: wrap; gap: calc(4px * var(--k)) calc(14px * var(--k)); color: var(--label); }
+  .legend > span { display: inline-flex; align-items: center; gap: calc(6px * var(--k)); }
+  .legend svg { flex: none; width: calc(12px * var(--k)); height: calc(12px * var(--k)); overflow: visible; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .chips:empty { display: none; }
+  .chip { font-size: 16px; line-height: 1.2; color: var(--label); border: 1px solid var(--rule); padding: 1px 6px; }
+  .hero:fullscreen { padding: 16px; align-content: center; overflow: auto; }
+
+  /* Tiles: the four modules not in the hero, as buttons. */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+  button.tile { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; min-height: 0; padding: 8px; border: 1px solid var(--rule); background: var(--void); color: var(--ice); text-align: left; }
+  button.tile:hover, button.tile:focus-visible { border-color: var(--ice); }
+  button.tile:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+  button.tile[aria-disabled="true"] { cursor: default; }
+  .tile .tab { align-self: flex-start; font-size: max(8px, calc(8px * var(--k))); line-height: 1.5; padding: 0 calc(8px * var(--k)); }
+  .nosig { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; text-align: center; color: var(--label); }
+  .nosig .why { font-family: var(--f-data); font-size: 16px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0; }
+
+  /* Analysis readout: a terminal over the hero canvas, sized in renderer px times --k. */
+  .ro { position: absolute; inset: 0; z-index: 3; overflow: hidden; padding: calc(16px * var(--k)); background: var(--void); color: var(--label); font-family: var(--f-data); font-size: calc(16px * var(--k)); line-height: calc(16px * var(--k)); cursor: pointer; --gk: var(--k); }
+  .ro-line { display: flex; align-items: center; gap: calc(6px * var(--k)); min-height: calc(16px * var(--k)); white-space: nowrap; }
+  .ro-prompt { font-family: var(--f-chrome); font-size: calc(8px * var(--k)); line-height: calc(16px * var(--k)); color: var(--bright); }
+  .ro-name { flex: none; width: 18ch; overflow: hidden; }
+  .ro-kind { flex: none; min-width: calc(56px * var(--k)); font-family: var(--f-chrome); font-size: calc(8px * var(--k)); color: var(--ice); }
+  .ro-glyph { flex: none; display: flex; align-items: flex-end; width: calc(72px * var(--k)); height: calc(8px * var(--k)); color: var(--ice); }
+  .ro-sum { min-width: 0; overflow: hidden; }
+  .ro-cursor { display: inline-block; flex: none; width: calc(8px * var(--k)); height: calc(8px * var(--k)); background: var(--bright); }
+  .ro-meter { display: inline-flex; gap: calc(2px * var(--k)); }
+  .ro-cell { width: calc(6px * var(--k)); height: calc(8px * var(--k)); background: conic-gradient(var(--dim) 0 25%, transparent 0) 0 0 / calc(2px * var(--k)) calc(2px * var(--k)); }
+  .ro-cell.on { background: var(--ice); }
+  .ro-ok { font-family: var(--f-chrome); font-size: calc(8px * var(--k)); line-height: calc(8px * var(--k)); padding: calc(4px * var(--k)) calc(8px * var(--k)); background: var(--bright); color: var(--void); }
+  .ro-plate { white-space: normal; padding: 0 calc(6px * var(--k)); background: var(--bright); color: var(--void); }
+  .ro.closing { animation: ro-close 150ms steps(3, end) forwards; }
+  @keyframes ro-close { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(50% 0 50% 0); } }
+  .glyph { display: block; width: calc(var(--gw) * 1px * var(--gk, 1)); height: calc(var(--gh) * 1px * var(--gk, 1)); }
+
+  /* Drag overlay: the whole window takes the drop. */
+  .drop-overlay { position: fixed; inset: 0; z-index: 50; background: linear-gradient(var(--void-90), var(--void-90)), conic-gradient(var(--dim) 0 25%, transparent 0) 0 0 / 2px 2px; }
+  .drop-frame { position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; border: 1px dashed var(--bright); text-align: center; }
+  .drop-title { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--f-chrome); font-size: 16px; line-height: 16px; color: var(--bright); }
+  .cursor { display: inline-block; width: 8px; height: 8px; background: var(--bright); }
+  .drop-hint { margin: 0; font-size: 20px; color: var(--label); }
+
+  .readings { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
+  .big { font-family: var(--f-read); font-weight: 600; font-size: 40px; line-height: 1; color: var(--bright); font-variant-numeric: tabular-nums; }
+  .small { color: var(--label); }
+
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; align-content: start; }
+  fieldset.wide { grid-column: 1 / -1; }
+  legend { padding: 0; margin-bottom: 8px; color: var(--label); }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font-family: var(--f-chrome); font-size: 8px; line-height: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    min-height: 36px; padding: 8px 10px; border: 1px solid var(--dim); background: var(--panel); color: var(--ice); cursor: pointer;
+  }
+  button:hover { border-color: var(--ice); color: var(--bright); }
+  button[aria-pressed="true"] { background: var(--ice); border-color: var(--ice); color: var(--void); }
+  button:disabled { cursor: not-allowed; border-color: var(--rule); color: var(--label); }
+  button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+  select { font-family: var(--f-chrome); font-size: 8px; line-height: 12px; letter-spacing: 0.04em; text-transform: uppercase; min-height: 32px; max-width: 100%; padding: 6px 8px; border: 1px solid var(--dim); background: var(--panel); color: var(--ice); }
+  .swatch { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: -1px; border: 1px solid currentColor; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  .panel { position: relative; border: 1px solid var(--rule); background: var(--panel); padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .panel.framed::before, .panel.framed::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--ice); pointer-events: none; }
+  .panel.framed::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .panel.framed::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  textarea {
+    width: 100%; min-height: 220px; resize: vertical; background: var(--void); color: var(--ice); border: 1px solid var(--rule);
+    font-family: var(--f-data); font-size: 16px; line-height: 1.25; padding: 8px; white-space: pre; overflow: auto;
+  }
+  .hint { margin: 0; color: var(--label); font-size: 16px; }
+  .hint code, .snippet { font-family: var(--f-data); color: var(--bright); }
+  .snippet { margin: 0; padding: 10px; background: var(--void); border: 1px solid var(--rule); overflow-x: auto; font-size: 16px; line-height: 1.25; }
+  #svg-out { overflow-x: auto; background: var(--void); border: 1px solid var(--rule); }
+  #svg-out svg { display: block; max-width: 100%; height: auto; }
+
+  /* MAPPING and COLUMNS */
+  .rows { display: grid; gap: 4px; }
+  button.maprow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 32px; padding: 4px 6px; border: 1px solid transparent; background: transparent; color: var(--ice); text-align: left; text-transform: none; letter-spacing: 0; font-family: var(--f-data); font-size: 18px; line-height: 1.2; }
+  button.maprow:hover { border-color: var(--rule); color: var(--ice); }
+  button.maprow[aria-pressed="true"] { background: transparent; border-color: var(--ice); color: var(--ice); }
+  .maprow .tab, .lost .tab { font-family: var(--f-chrome); font-size: 8px; line-height: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .m-title { color: var(--bright); }
+  .m-map { color: var(--label); }
+  .lost { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 6px; color: var(--label); }
+  .lost .tab { background: transparent; border: 1px solid var(--rule); color: var(--label); }
+  .note { margin: 0; color: var(--label); font-size: 16px; }
+  .cols { --gk: 2; }
+  .colrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 24px; }
+  .c-name { color: var(--bright); overflow-wrap: anywhere; }
+  .c-kind, .c-mods { color: var(--ice); }
+  .c-sum { color: var(--label); font-size: 16px; }
+  .c-glyph { display: inline-flex; align-items: flex-end; color: var(--ice); }
+  .colrow.unused .c-name, .colrow.unused .c-kind, .colrow.unused .c-mods, .colrow.unused .c-glyph { color: var(--label); }
+  .skip-rule { display: flex; align-items: center; gap: 10px; margin-top: 6px; color: var(--label); }
+  .skip-rule::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
+
+  /* Capture: ?capture=1080x1080, 1080x1920 or 1920x1080. The page is fixed to that size. */
+  #page[data-capture] { max-width: none; height: 100%; gap: 12px; align-content: start; }
+  #page[data-capture] .no-capture { display: none !important; }
+  #page[data-capture="square"] > .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #page[data-capture="vertical"] > .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page[data-capture="vertical"] .table-panels { grid-template-columns: minmax(0, 1fr); }
+  #page[data-capture="landscape"] { grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); }
+  #page[data-capture="landscape"] > header { grid-column: 1 / -1; grid-row: 1; }
+  #page[data-capture="landscape"] > .source { grid-column: 1 / -1; grid-row: 2; }
+  #page[data-capture="landscape"] > .hero { grid-column: 1; grid-row: 3; }
+  #page[data-capture="landscape"] > .tiles { grid-column: 2; grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+  #page[data-capture]:not([data-capture="vertical"]) .table-panels, #page[data-capture] .columns-panel { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="console" id="page" data-mode="showcase">
+  <header class="bar chrome" aria-label="Holo Scan">
+    <span class="tab">Holo scan</span>
+    <span class="leader" aria-hidden="true"></span>
+    <span class="code" id="scheme-code">Ice mono / schema v1</span>
+    <span class="flag live" id="tour-flag" hidden>Tour</span>
+    <span class="flag live" id="live-flag" hidden>Live</span>
+    <span class="flag" id="motion-flag" hidden>Reduced motion</span>
+    <span class="modes no-capture" role="group" aria-label="Page mode">
+      <button type="button" id="mode-showcase" aria-pressed="true">Showcase</button>
+      <button type="button" id="mode-console" aria-pressed="false">Console</button>
+    </span>
+  </header>
+
+  <div class="no-capture">
+    <h1>Drop a table, read it five ways</h1>
+    <p class="lede">A CSV goes in. The mapper profiles every column and feeds five instruments, and a beam writes each view. Nothing leaves the browser.</p>
+  </div>
+
+  <p class="source chrome" id="source-line"></p>
+
+  <section class="dropzone no-capture" id="dropzone" aria-label="Load a table">
+    <span class="dz-title chrome">Drop a CSV anywhere</span>
+    <span class="seg">
+      <button type="button" id="choose-file">Choose file</button>
+      <input type="file" id="file-input" class="visually-hidden" accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,text/plain,application/json" tabindex="-1" aria-hidden="true">
+    </span>
+    <span class="seg" role="group" aria-label="Sample tables">
+      <button type="button" data-sample="listings" aria-pressed="false">Listings</button>
+      <button type="button" data-sample="sales" aria-pressed="false">Sales</button>
+      <button type="button" data-sample="telemetry" aria-pressed="false">Telemetry</button>
+    </span>
+    <p class="dz-hint">Files are read in this browser. Nothing is uploaded.</p>
+  </section>
+  <p class="status no-capture" id="status" role="status"></p>
+
+  <section class="module hero" id="hero" aria-label="Live module">
+    <div class="bar chrome">
+      <span class="tab" id="hero-title">Terrain scan</span>
+      <span class="leader" aria-hidden="true"></span>
+      <span class="code" id="hero-code">ISO-01</span>
+      <button type="button" class="mini no-capture" id="fullscreen" aria-pressed="false">Fullscreen</button>
+    </div>
+    <div class="screen-box" id="hero-box">
+      <div class="screen pending" id="hero-screen">
+        <canvas id="stage" role="img" aria-label="Animated scan of the selected dataset"></canvas>
+        <div class="ro" id="readout" hidden aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="foot chrome" id="hero-foot">
+      <span class="foot-left">
+        <span class="cap"><span class="sw" aria-hidden="true"></span><span id="cap-primary"></span></span>
+        <span class="cap" id="cap-secondary-box"><span class="sw bright" aria-hidden="true"></span><span id="cap-secondary"></span></span>
+      </span>
+      <span class="foot-axes" id="cap-axes"></span>
+    </div>
+    <div class="legend chrome" id="hero-legend" hidden></div>
+    <div class="chips" id="hero-notes"></div>
+  </section>
+
+  <div class="readings only-showcase no-capture" id="table-readings"></div>
+
+  <div class="tiles only-showcase" id="tiles" role="group" aria-label="Other views"></div>
+
+  <div class="split table-panels" id="table-panels" hidden>
+    <section class="panel framed" aria-labelledby="mapping-heading">
+      <div class="bar chrome"><span class="tab" id="mapping-heading">Mapping</span><span class="leader" aria-hidden="true"></span><span class="code" id="mapping-code"></span></div>
+      <div class="rows" id="map-rows"></div>
+      <div class="rows" id="map-notes"></div>
+      <div class="rows" id="map-lost"></div>
+    </section>
+    <section class="panel framed columns-panel" aria-labelledby="columns-heading">
+      <div class="bar chrome"><span class="tab" id="columns-heading">Columns</span><span class="leader" aria-hidden="true"></span><label class="code" id="measure-label" for="measure">Measure</label><select id="measure"></select></div>
+      <div class="rows cols" id="col-rows"></div>
+    </section>
+  </div>
+
+  <div class="controls no-capture" id="controls">
+    <fieldset class="wide only-console" id="views-group" hidden>
+      <legend class="chrome">Views</legend>
+      <div class="seg" id="view-buttons"></div>
+    </fieldset>
+    <fieldset class="wide only-console">
+      <legend class="chrome">Module</legend>
+      <div class="seg" id="module-buttons"></div>
+    </fieldset>
+    <fieldset class="wide only-console">
+      <legend class="chrome">Data</legend>
+      <div class="seg" id="data-buttons"></div>
+    </fieldset>
+    <fieldset class="wide">
+      <legend class="chrome">Scheme</legend>
+      <div class="seg" id="theme-buttons"></div>
+    </fieldset>
+    <fieldset>
+      <legend class="chrome">Scan</legend>
+      <div class="seg">
+        <button type="button" id="scan-sweep" data-scan="sweep" aria-pressed="true">Sweep</button>
+        <button type="button" id="scan-fixed" data-scan="fixed" aria-pressed="false">Fixed</button>
+        <button type="button" id="scan-off" data-scan="off" aria-pressed="false">Off</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="chrome">CRT</legend>
+      <div class="seg">
+        <button type="button" data-crt="off" aria-pressed="false">Off</button>
+        <button type="button" data-crt="subtle" aria-pressed="true">Subtle</button>
+        <button type="button" data-crt="arcade" aria-pressed="false">Arcade</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="chrome">Motion</legend>
+      <div class="seg">
+        <button type="button" id="replay">Replay</button>
+        <button type="button" id="glow" aria-pressed="true">Glow</button>
+        <button type="button" id="spin" class="only-console" aria-pressed="true" hidden>Spin</button>
+        <button type="button" id="tour" class="only-showcase" aria-pressed="false">Tour</button>
+        <button type="button" id="svg-toggle" class="only-console" aria-pressed="false">Static SVG</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="split only-console no-capture" id="editor-split">
+    <section class="panel" aria-labelledby="data-heading">
+      <div class="bar chrome"><span class="tab" id="data-heading">Data</span><span class="leader" aria-hidden="true"></span><span class="code">v1 format or a table</span></div>
+      <p class="hint" id="data-hint"></p>
+      <textarea id="data-json" spellcheck="false" aria-label="Data in the v1 format. Paste a CSV table to map it."></textarea>
+      <div class="bar">
+        <button type="button" id="apply">Apply data</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <p class="status" id="editor-status" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="use-heading">
+      <div class="bar chrome"><span class="tab" id="use-heading">In the game</span><span class="leader" aria-hidden="true"></span><span class="code">three.js</span></div>
+      <div class="readings" id="readings"></div>
+      <pre class="snippet"><code id="snippet"></code></pre>
+    </section>
+  </div>
+
+  <section class="panel only-console no-capture" id="svg-panel" aria-labelledby="svg-heading" hidden>
+    <div class="bar chrome"><span class="tab" id="svg-heading">Static SVG</span><span class="leader" aria-hidden="true"></span><span class="code">same core, same geometry</span></div>
+    <p class="hint">The still frame for documents and other tools. The Figma plugin imports the same layers and binds them to the HUD-Retro variables.</p>
+    <div id="svg-out"></div>
+  </section>
+</div>
+
+<div class="drop-overlay" id="drop-overlay" hidden aria-hidden="true">
+  <div class="drop-frame">
+    <p class="drop-title">DROP CSV<span class="cursor"></span></p>
+    <p class="drop-hint">CSV, TSV OR JSON. IT STAYS ON THIS DEVICE.</p>
+  </div>
+</div>
+
+<script src="../dist/holo-scan.iife.js"></script>
+<script>
+  (function () {
+    const HS = window.HoloScan;
+    const $ = (id) => document.getElementById(id);
+    if (!HS) {
+      $('status').dataset.level = 'error';
+      $('status').textContent = 'The Holo Scan library did not load.';
+      return;
+    }
+
+    /* helpers:start. Pure helpers: they read the mapper's result and the file text, and never touch the page. */
+    const ORDER = ['terrain', 'contour', 'bars', 'radar', 'volume'];
+    const SHORT = { terrain: 'Terrain', contour: 'Contour', bars: 'Bars', radar: 'Radar', volume: 'Volume' };
+    const LEGEND_RE = /^(SQUARE|DIAMOND|RING|TRIANGLE) (.+)$/;
+    const DAY = 86400000;
+    const MB = 1000000;
+    const MAX_BYTES = 5 * MB;
+    const ROLE_RANK = { measure: 0, lat: 1, lon: 2, group: 3, time: 4, label: 5, dimension: 6, none: 7 };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+    const fit = (s, max) => (s.length <= max ? s : s.slice(0, max));
+    const sig3 = (v) => String(Number(v.toPrecision(3))).toUpperCase();
+    const shortCode = (m) => HS.moduleInfo(m).code.split('-')[0];
+    const byteLength = (text) => (typeof Blob === 'function' ? new Blob([text]).size : text.length);
+
+    /** A compact value with its unit, written the way the mapper writes them: $1.25M, 845K, 37.5%. */
+    function compact(v, unit) {
+      if (unit === '%') return sig3(v) + '%';
+      let a = Math.abs(v);
+      let k = 0;
+      while (a >= 999.5 && k < 4) {
+        a /= 1000;
+        k++;
+      }
+      return (v < 0 ? '-' : '') + (unit === '$' ? '$' : '') + sig3(a) + ['', 'K', 'M', 'B', 'T'][k];
+    }
+
+    /** Both ends of a range with enough decimals to tell them apart. */
+    function fixedPair(lo, hi) {
+      const span = Math.abs(hi - lo) || Math.abs(hi) || 1;
+      const places = Math.max(0, Math.min(4, Math.ceil(-Math.log10(span)) + 1));
+      return [lo.toFixed(places), hi.toFixed(places)];
+    }
+
+    function dateRange(lo, hi) {
+      const cut = hi - lo >= 60 * DAY ? 7 : 10;
+      let a = new Date(lo).toISOString().slice(0, cut);
+      let b = new Date(hi).toISOString().slice(0, cut);
+      if (a === b) {
+        a = new Date(lo).toISOString().slice(11, 16);
+        b = new Date(hi).toISOString().slice(11, 16);
+      }
+      return a === b ? a : a + ' TO ' + b;
+    }
+
+    /** The mapper's kind of a column as a terminal tag: GEO, MONEY, NUMBER, YEAR, CAT 12. */
+    function kindTag(c) {
+      if (typeof c.tag === 'string' && c.tag) return c.tag.toUpperCase();
+      if (c.role === 'lat' || c.role === 'lon') return 'GEO';
+      if (c.kind === 'number') return c.role === 'time' ? 'YEAR' : c.unit === '$' ? 'MONEY' : c.unit === '%' ? 'PCT' : 'NUMBER';
+      if (c.kind === 'date') return 'DATE';
+      if (c.kind === 'category') return 'CAT ' + c.distinct;
+      return ({ bool: 'FLAG', id: 'ID', text: 'TEXT' })[c.kind] || String(c.kind).toUpperCase();
+    }
+
+    /** A short summary from the mapper's profile of a column: its range, its top values or a count. */
+    function summaryOf(c) {
+      if (typeof c.summary === 'string' && c.summary) return c.summary.toUpperCase();
+      const ranged = (c.kind === 'number' || c.kind === 'date') && Number.isFinite(c.min) && Number.isFinite(c.max);
+      if (ranged && c.kind === 'date') return dateRange(c.min, c.max);
+      if (ranged && c.role === 'time') return Math.round(c.min) + ' TO ' + Math.round(c.max);
+      if (ranged) {
+        let a = compact(c.min, c.unit);
+        let b = compact(c.max, c.unit);
+        if (c.role === 'lat' || c.role === 'lon' || a === b) [a, b] = fixedPair(c.min, c.max);
+        return a === b ? a : a + ' TO ' + b;
+      }
+      if ((c.kind === 'category' || c.kind === 'bool') && c.top && c.top.length) return c.top.slice(0, 3).join(' / ').toUpperCase();
+      if (c.kind === 'id') return c.distinct + ' UNIQUE';
+      return c.filled + ' FILLED';
+    }
+
+    const isLegendNote = (n) => n.split(' / ').every((p) => LEGEND_RE.test(p));
+
+    /** What each radar shape stands for, when the mapper says so in the view's notes. */
+    function legendOf(v) {
+      const out = [];
+      if (!v || v.module !== 'radar') return out;
+      for (const note of v.notes || []) {
+        for (const part of note.split(' / ')) {
+          const m = LEGEND_RE.exec(part);
+          if (m) out.push({ shape: m[1], name: m[2] });
+        }
+      }
+      return out;
+    }
+
+    /** A view's mapping in the mapper's words: its axes, else its first note that is not a legend. */
+    function mapText(v) {
+      if (typeof v.mapping === 'string' && v.mapping) return v.mapping;
+      const a = v.data && v.data.axes;
+      if (a && a.x && a.y && a.z) return a.x + ' X ' + a.y + ' > ' + a.z;
+      const notes = v.notes || [];
+      return notes.filter((n) => !isLegendNote(n))[0] || notes[0] || '';
+    }
+
+    /** The mapper's notes on the whole table: result.notes, else its log lines on the measure, group, geo and time. */
+    function tableNotes(result) {
+      if (Array.isArray(result.notes)) return result.notes.slice(0, 4).map(String);
+      const pick = (prefix) => (result.log || []).find((l) => l.indexOf(prefix) === 0 && !/: NONE$/.test(l));
+      return ['MEASURE:', 'GROUP:', 'GEO:', 'TIME:'].map(pick).filter(Boolean).slice(0, 3);
+    }
+
+    /** A value as the mapper names it in labels: uppercase, the part before any comma. */
+    const hudName = (s) => String(s).split(',')[0].toUpperCase().replace(/[^A-Z0-9 &/%$.#-]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    function labelIn(label, notes) {
+      if (!label) return false;
+      const re = new RegExp('(^|[\\s(])' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[\\s,:)/])');
+      return notes.some((n) => re.test(n));
+    }
+
+    /** Which views use each column, read from the views' axes, notes and shape legends. Column name to modules. */
+    function columnUse(result) {
+      const use = new Map(result.columns.map((c) => [c.name, []]));
+      let timeLabel = null;
+      for (const line of result.log || []) {
+        const m = /^TIME: (.+) \S+ TO \S+$/.exec(line);
+        if (m) timeLabel = m[1];
+      }
+      for (const v of result.views) {
+        const ax = v.data && v.data.axes ? [v.data.axes.x, v.data.axes.y, v.data.axes.z] : [];
+        const notes = v.notes || [];
+        const legend = legendOf(v).map((e) => e.name);
+        const timed = ax.indexOf('TIME') >= 0 || notes.some((n) => /(^|\s)TIME\b|HOUR OF DAY|MONTH OF YEAR/.test(n));
+        for (const c of result.columns) {
+          let hit = (Array.isArray(c.views) && c.views.indexOf(v.module) >= 0) || ax.indexOf(c.label) >= 0 || labelIn(c.label, notes);
+          if (!hit && legend.length && c.top && c.top.length) {
+            hit = legend.some((name) => c.top.some((t) => {
+              const h = hudName(t);
+              // Exact, or the legend name is the value cut short; never the other way round (EU-WEST is not EU-WEST-04).
+              return h.length >= 3 && (h === name || h.indexOf(name) === 0);
+            }));
+          }
+          if (!hit && timed && c.role === 'time' && c.label === timeLabel) hit = true;
+          if (hit) use.get(c.name).push(v.module);
+        }
+      }
+      return use;
+    }
+
+    /** Columns the views use (measure, geo, group and time first) and the ones they skip. */
+    function profileSplit(result, use) {
+      const rank = (c) => (ROLE_RANK[c.role] === undefined ? 9 : ROLE_RANK[c.role]);
+      const at = new Map(result.columns.map((c, k) => [c.name, k]));
+      const used = result.columns.filter((c) => use.get(c.name).length).sort((a, b) => rank(a) - rank(b) || at.get(a.name) - at.get(b.name));
+      return { used, unused: result.columns.filter((c) => !use.get(c.name).length) };
+    }
+
+    /** A cell as a number, read the way the mapper reads it: currency signs, commas, % and spaces dropped; k, M and B scaled. */
+    function readNumber(cell) {
+      let s = String(cell === undefined || cell === null ? '' : cell).replace(/\s+/g, '');
+      if (!s || s.length > 40) return null;
+      s = s.replace(/[$€£¥]/g, '');
+      if (s.charAt(s.length - 1) === '%') s = s.slice(0, -1);
+      const last = s.charAt(s.length - 1);
+      const scale = last === 'k' || last === 'K' ? 1e3 : last === 'M' ? 1e6 : last === 'B' ? 1e9 : 1;
+      if (scale > 1) s = s.slice(0, -1);
+      s = /^[-+]?\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
+      if (!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(s)) return null;
+      const v = Number(s) * scale;
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function readDate(cell) {
+      const s = String(cell === undefined || cell === null ? '' : cell).trim().replace(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/, '$1-$2-$3');
+      if (!s) return null;
+      const t = Date.parse(s);
+      return Number.isFinite(t) ? t : null;
+    }
+
+    const isRecord = (r) => r !== null && typeof r === 'object' && !Array.isArray(r);
+
+    /** The file's cells, for the glyphs: CSV and TSV through parseDelimited, JSON records by key. Null when unreadable. */
+    function readTable(text) {
+      try {
+        const t = text.trim();
+        if (t.charAt(0) === '{' || t.charAt(0) === '[') {
+          const v = JSON.parse(t);
+          const list = Array.isArray(v) ? v : isRecord(v) ? Object.values(v).find((x) => Array.isArray(x) && x.some(isRecord)) : null;
+          const recs = Array.isArray(list) ? list.filter(isRecord) : [];
+          if (!recs.length) return null;
+          const keys = [];
+          for (const r of recs) for (const key of Object.keys(r)) if (keys.indexOf(key) < 0) keys.push(key);
+          const cell = (x) => (x === null || x === undefined ? '' : typeof x === 'object' ? JSON.stringify(x) : String(x));
+          return { header: keys, rows: recs.map((r) => keys.map((key) => cell(r[key]))) };
+        }
+        if (typeof HS.parseDelimited !== 'function') return null;
+        const p = HS.parseDelimited(text);
+        return { header: p.header, rows: p.rows };
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    const svgOf = (w, h, d) => '<svg class="glyph" viewBox="0 0 ' + w + ' ' + h + '" style="--gw:' + w + ';--gh:' + h + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + d + '"/></svg>';
+
+    /** A 16-bin histogram: bins 2 px wide and 1 px apart, up to 8 px tall in whole pixels. */
+    function histSvg(vals, given) {
+      let bins = given;
+      if (!bins) {
+        if (!vals.length) return '';
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const v of vals) {
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        }
+        bins = new Array(16).fill(0);
+        for (const v of vals) bins[hi > lo ? Math.min(15, Math.floor(((v - lo) / (hi - lo)) * 16)) : 0]++;
+      }
+      bins = bins.slice(0, 16);
+      let top = 0;
+      for (const n of bins) if (n > top) top = n;
+      if (!(top > 0)) return '';
+      let d = '';
+      bins.forEach((n, i) => {
+        const h = n > 0 ? Math.max(1, Math.round((8 * n) / top)) : 0;
+        if (h) d += 'M' + i * 3 + ' ' + (8 - h) + 'h2v' + h + 'h-2z';
+      });
+      return svgOf(47, 8, d);
+    }
+
+    /** One 1x4 px tick per category, 2 px apart, 24 at most. */
+    function ticksSvg(count) {
+      const n = Math.max(1, Math.min(24, Math.round(count) || 1));
+      let d = '';
+      for (let i = 0; i < n; i++) d += 'M' + i * 3 + ' 4h1v4h-1z';
+      return svgOf(n * 3 - 2, 8, d);
+    }
+
+    /** A 16 by 8 dot map of a lat and lon pair, north up: one 1x1 cell per occupied bin. */
+    function dotsSvg(lats, lons) {
+      const pts = [];
+      for (let i = 0; i < lats.length; i++) if (lats[i] !== null && lons[i] !== null) pts.push([lons[i], lats[i]]);
+      if (!pts.length) return '';
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let y0 = Infinity;
+      let y1 = -Infinity;
+      for (const [x, y] of pts) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+      const on = new Set();
+      for (const [x, y] of pts) on.add(Math.min(15, Math.floor(((x - x0) / (x1 - x0 || 1)) * 16)) + ' ' + Math.min(7, Math.floor(((y1 - y) / (y1 - y0 || 1)) * 8)));
+      let d = '';
+      on.forEach((cell) => {
+        d += 'M' + cell + 'h1v1h-1z';
+      });
+      return svgOf(16, 8, d);
+    }
+
+    /** A 1-bit glyph per column: the mapper's bins when it has them, else bins read from the file. */
+    function buildGlyphs(result, text) {
+      const out = new Map();
+      let parsed;
+      const column = (name) => {
+        if (parsed === undefined) parsed = readTable(text);
+        if (!parsed) return null;
+        const k = parsed.header.indexOf(name);
+        return k < 0 ? null : parsed.rows.slice(0, result.rows || parsed.rows.length).map((r) => r[k]);
+      };
+      const lat = result.columns.find((c) => c.role === 'lat');
+      const lon = result.columns.find((c) => c.role === 'lon');
+      let dots = null;
+      for (const c of result.columns) {
+        let svg = '';
+        if (Array.isArray(c.bins) && c.bins.length && c.bins.every((n) => typeof n === 'number')) svg = histSvg([], c.bins);
+        else if ((c.role === 'lat' || c.role === 'lon') && lat && lon) {
+          if (dots === null) {
+            const la = column(lat.name);
+            const lo = column(lon.name);
+            dots = la && lo ? dotsSvg(la.map(readNumber), lo.map(readNumber)) : '';
+          }
+          svg = dots;
+        } else if (c.kind === 'number' || c.kind === 'date') {
+          const cells = column(c.name);
+          if (cells) svg = histSvg(cells.map(c.kind === 'date' ? readDate : readNumber).filter((v) => v !== null));
+        } else if (c.kind === 'category' || c.kind === 'bool') svg = ticksSvg(c.distinct);
+        out.set(c.name, svg);
+      }
+      return out;
+    }
+
+    const pad18 = (name) => {
+      const s = String(name).toUpperCase().slice(0, 17);
+      return s + '.'.repeat(18 - s.length);
+    };
+    const kb = (bytes) => Math.max(1, Math.round(bytes / 1000)) + ' KB';
+
+    /** The analysis readout, line by line, all of it from the mapper's result. */
+    function readoutLines(result, meta, use, glyphs) {
+      const L = [];
+      L.push({ prompt: fit('> LOAD ' + String(meta.name).toUpperCase(), 40) });
+      if (result.columns.length) {
+        L.push({ parts: [[result.rows + ' ROWS  ' + result.columns.length + ' COLS  ' + kb(meta.bytes) + (result.skipped ? '  ' + result.skipped + ' SKIPPED' : ''), 'sum']] });
+        L.push({ prompt: '> PROFILE' });
+        const split = profileSplit(result, use);
+        for (const c of split.used.slice(0, 10)) L.push({ parts: [[pad18(c.name), 'name'], [kindTag(c), 'kind'], [summaryOf(c), 'sum']], glyph: glyphs.get(c.name) || '' });
+        if (split.used.length > 10) L.push({ parts: [[split.used.length - 10 + ' MORE IN USE', 'sum']] });
+        if (split.unused.length) L.push({ parts: [[split.unused.length + ' MORE COLUMN' + (split.unused.length === 1 ? '' : 'S') + ' SKIPPED', 'sum']] });
+      } else {
+        L.push({ parts: [[kb(meta.bytes), 'sum']] });
+        L.push({ prompt: '> PROFILE' });
+        for (const line of (result.log || []).slice(1, 5)) L.push({ parts: [[line, 'sum']] });
+      }
+      L.push({ prompt: '> MAP' });
+      for (const v of result.views) L.push({ parts: [[SHORT[v.module].toUpperCase(), 'kind'], [mapText(v), 'sum']] });
+      for (const n of tableNotes(result)) L.push({ parts: [[n, 'sum']] });
+      L.push({ prompt: '> RENDER' });
+      L.push({ meter: true });
+      return L;
+    }
+
+    /** Why a module has no view: the mapper's reason when it gives one. */
+    function reasonFor(result, module) {
+      const m = result.missing || result.reasons;
+      if (Array.isArray(m)) {
+        const hit = m.find((x) => x && x.module === module);
+        if (hit && hit.reason) return String(hit.reason).toUpperCase();
+      } else if (m && typeof m === 'object' && typeof m[module] === 'string') return m[module].toUpperCase();
+      return result.columns.length ? 'NOT MAPPED FROM THIS TABLE' : 'ONE DATASET, ONE VIEW';
+    }
+
+    /** Whole device pixels per renderer pixel, so dither, scanlines and the 8 px font stay exact. */
+    function fitSize(cssWidth, s) {
+      let W = Math.round(cssWidth * s);
+      if (W / s > cssWidth + 0.01) W = Math.floor(cssWidth * s);
+      W = Math.max(96, W);
+      const n = Math.max(1, Math.min(3, Math.ceil(W / 640)));
+      const wl = Math.floor(W / n);
+      const hl = Math.round((wl * 380) / 640);
+      return { n, wl, hl, cssW: (wl * n) / s, cssH: (hl * n) / s, k: n / s };
+    }
+
+    function looksLikeTable(text) {
+      const t = text.trim();
+      if (!t || t.charAt(0) === '{' || t.charAt(0) === '[') return false;
+      const lines = t.split(/\r\n|\n|\r/).filter((l) => l.trim() !== '' && l.trim().charAt(0) !== '#');
+      return lines.length >= 2 && /[,;\t|]/.test(lines[0]);
+    }
+
+    function formatData(data) {
+      const keys = Object.keys(data);
+      const lines = keys.map((key, i) => {
+        const value = data[key];
+        const listed = (key === 'heights' || key === 'contacts' || key === 'points') && Array.isArray(value);
+        const text = listed ? '[\n' + value.map((row) => '    ' + JSON.stringify(row)).join(',\n') + '\n  ]' : JSON.stringify(value);
+        return '  "' + key + '": ' + text + (i < keys.length - 1 ? ',' : '');
+      });
+      return '{\n' + lines.join('\n') + '\n}';
+    }
+    /* helpers:end */
+
+    const RM = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const reduced = () => !!(RM && RM.matches);
+    const canMap = typeof HS.autoScan === 'function';
+    const BOOT = HS.CRT_PRESETS ? 'boot' : 'redraw';
+    const FONT = '8px "Press Start 2P", monospace';
+    const SAMPLE_FILES = { listings: '../data/samples/listings-sample.csv', sales: '../data/samples/sales-sample.csv', telemetry: '../data/samples/telemetry-sample.csv' };
+    // Output sizes in device pixels; 3840x2160 records the 1920x1080 layout at twice the resolution.
+    const CAPTURES = { '1080x1080': 'square', '1080x1920': 'vertical', '1920x1080': 'landscape', '3840x2160': 'landscape' };
+    const CAPTURE_SHARE = { square: 0.6, vertical: 0.36, landscape: 0.66 };
+    const CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const HINTS = {
+      terrain: 'First row is the back. Use <code>heights</code>, or a <code>source</code> of peaks, noise or CSV. Optional: <code>scanRow</code>, <code>markers</code>, <code>relief</code>, <code>domain</code>. Paste a CSV table here to map it.',
+      contour: 'Same data as the terrain, seen from above; the first row is the top edge. Add <code>levels</code> (a count or heights) and <code>majorEvery</code>. Paste a CSV table here to map it.',
+      bars: 'Same data as the terrain. Add <code>bars</code> with <code>rows</code>, <code>cols</code> and <code>aggregate</code> to group a big grid. Tops shade by value in 1-bit dither. Paste a CSV table here to map it.',
+      radar: 'Up to 64 <code>contacts</code> of bearing (0 is north), range and kind: contact, target, friend or unknown. A <code>label</code> adds a flag. Optional: <code>range</code>, <code>unit</code>, <code>heading</code>, <code>sectors</code>. Paste a CSV table here to map it.',
+      volume: 'Up to 256 <code>points</code> of x, y, z and value, or a <code>source</code> of clusters or a helix. Optional: <code>yaw</code>, <code>pitch</code>, <code>grid</code>, <code>markers</code>. Paste a CSV table here to map it.',
+    };
+    const SCHEME_LABELS = { iceMono: 'Ice', phosphorMono: 'Phosphor', amberMono: 'Amber', vfdTeal: 'VFD teal', nightRed: 'Night red', uvViolet: 'UV violet', p4White: 'P4 white', lcdPositive: 'LCD' };
+    const RING_D = Array.from({ length: 10 }, (_v, k) => (k ? 'L' : 'M') + (3.5 * Math.sin((k * Math.PI) / 5)).toFixed(2) + ' ' + (-3.5 * Math.cos((k * Math.PI) / 5)).toFixed(2)).join('') + 'Z';
+    const svgIcon = (body) => '<svg viewBox="-6 -6 12 12" aria-hidden="true" focusable="false">' + body + '</svg>';
+    /* The radar legend, drawn like RADAR_GLYPHS: a filled square, a diamond with a centre dot, a ring and a triangle. */
+    const SHAPE_SVG = {
+      SQUARE: svgIcon('<path d="M-2 -2H2V2H-2Z" style="fill:var(--ice)"/>'),
+      DIAMOND: svgIcon('<path d="M0 -5L5 0L0 5L-5 0Z" style="fill:none;stroke:var(--bright);stroke-width:1.5;stroke-linejoin:round"/><path d="M-1 -1H1V1H-1Z" style="fill:var(--bright)"/>'),
+      RING: svgIcon('<path d="' + RING_D + '" style="fill:none;stroke:var(--ice);stroke-width:1;stroke-linejoin:round"/>'),
+      TRIANGLE: svgIcon('<path d="M0 -4.5L4 3L-4 3Z" style="fill:none;stroke:var(--ice);stroke-width:1;stroke-linejoin:round"/>'),
+    };
+
+    const page = $('page');
+    let mode = 'showcase';
+    let themeId = 'iceMono';
+    let scanMode = 'sweep';
+    let crtId = 'subtle';
+    let glowOn = true;
+    let spinning = true;
+    let moduleId = 'terrain';
+    /* What the hero shows: { type: 'view', module }, { type: 'preset', id }, { type: 'live' } or { type: 'custom' }. */
+    let heroSource = null;
+    let table = null;
+    let tourOn = false;
+    let tourTimer = 0;
+    let cascadeTimers = [];
+    let liveTimer = 0;
+    let liveT = 0;
+    let loadSeq = 0;
+    let srcRaf = 0;
+    let dragDepth = 0;
+    let tileWidth = 0;
+    let capture = null;
+    try {
+      const q = new URLSearchParams(window.location.search).get('capture');
+      if (q && CAPTURES[q]) {
+        const dims = q.split('x').map(Number);
+        const s = window.devicePixelRatio || 1;
+        capture = { kind: CAPTURES[q], w: dims[0] / s, h: dims[1] / s };
+      }
+    } catch (_e) {
+      capture = null;
+    }
+
+    function setStatus(level, text) {
+      $('status').dataset.level = level;
+      $('status').textContent = text;
+    }
+    function editorStatus(level, text) {
+      $('editor-status').dataset.level = level;
+      $('editor-status').textContent = text;
+    }
+    function pressOnly(container, button) {
+      for (const b of container.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+    }
+
+    /* ---- stages: the hero and one tile per module. The tile of the hero's module is hidden. */
+    const hero = { kind: 'hero', host: $('hero'), box: $('hero-box'), screen: $('hero-screen'), canvas: $('stage'), scan: null, size: null };
+    const tiles = ORDER.map((module) => {
+      const info = HS.moduleInfo(module);
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'tile';
+      el.dataset.module = module;
+      el.setAttribute('aria-label', 'Show ' + info.name.toLowerCase());
+      el.innerHTML = '<span class="tab chrome">' + SHORT[module] + '</span><span class="screen-box"><span class="screen"><canvas role="img" aria-label="' + esc(info.name) + '"></canvas><span class="nosig" hidden><span class="chrome">No signal</span><span class="why"></span></span></span></span>';
+      $('tiles').appendChild(el);
+      return { kind: 'tile', module, host: el, box: el.querySelector('.screen-box'), screen: el.querySelector('.screen'), canvas: el.querySelector('canvas'), nosig: el.querySelector('.nosig'), why: el.querySelector('.why'), scan: null, size: null, view: null, visible: false };
+    });
+    const tileOf = (m) => tiles.find((t) => t.module === m);
+    const stages = () => [hero].concat(tiles);
+    const running = () => stages().filter((s) => s.scan);
+    const heroModule = () => (hero.scan ? hero.scan.data.module : moduleId);
+
+    function crtValue() {
+      const presets = HS.CRT_PRESETS;
+      if (capture && crtId === 'arcade' && presets && typeof presets === 'object' && !Array.isArray(presets) && presets.arcade && typeof presets.arcade === 'object') return Object.assign({}, presets.arcade, { noise: 0.25 });
+      return crtId;
+    }
+
+    function scanOptions(stage, data) {
+      const z = stage.size;
+      const o = { data, theme: themeId, glow: glowOn, scan: { mode: scanMode }, font: FONT, introRise: false, autoResize: false, width: z.wl, height: z.hl, pixelRatio: z.n, crt: crtValue() };
+      if (stage.kind === 'tile') o.labels = z.wl >= 400;
+      else o.spin = spinning ? 12 : 0;
+      return o;
+    }
+
+    /** The cap on the hero canvas height: 70 percent of the window in showcase, the screen in fullscreen. */
+    function heroCap() {
+      if (document.fullscreenElement === hero.host) {
+        const cs = window.getComputedStyle(hero.host);
+        const gap = parseFloat(cs.rowGap) || 0;
+        let chrome = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        for (const el of hero.host.children) if (el !== hero.box && el.getClientRects().length) chrome += el.getBoundingClientRect().height + gap;
+        return Math.max(120, window.innerHeight - chrome - 2);
+      }
+      if (capture) return capture.h * CAPTURE_SHARE[capture.kind];
+      // Console shows the module at its design size, 640 by 380, exact at 1x and 2x.
+      if (mode === 'console') return 380;
+      return Math.max(200, window.innerHeight * 0.7);
+    }
+
+    /** Size a stage by the page spec: W device px wide, n device px per renderer px, Wl by Hl renderer px. */
+    function fitStage(stage, force) {
+      let avail = stage.box.getBoundingClientRect().width;
+      if (stage.kind === 'tile') {
+        if (avail > 0) tileWidth = avail;
+        else avail = tileWidth || (force ? 240 : 0);
+      }
+      if (!(avail > 0)) {
+        if (!force) return;
+        avail = 640;
+      }
+      if (stage.kind === 'hero') avail = Math.min(avail, (heroCap() * 640) / 380);
+      const z = fitSize(avail, window.devicePixelRatio || 1);
+      const p = stage.size;
+      stage.size = z;
+      stage.screen.style.width = z.cssW + 'px';
+      stage.screen.style.height = z.cssH + 'px';
+      stage.host.style.setProperty('--k', String(z.k));
+      if (stage.scan && (!p || p.wl !== z.wl || p.hl !== z.hl || p.n !== z.n)) {
+        stage.scan.resize(z.wl, z.hl, z.n);
+        if (stage.kind === 'tile' && typeof stage.scan.setLabels === 'function') stage.scan.setLabels(z.wl >= 400);
+      }
+    }
+
+    function syncRun(t) {
+      if (!t.scan) return;
+      if (t.visible && t.view) t.scan.start();
+      else t.scan.stop();
+    }
+
+    /** Give a stage data, creating its renderer the first time. */
+    function stageSet(stage, data, transition) {
+      if (!stage.size) fitStage(stage, true);
+      if (!stage.scan) {
+        stage.scan = HS.createScan(stage.canvas, scanOptions(stage, data));
+        if (transition !== 'none') stage.scan.setData(data, { transition });
+        if (stage.kind === 'tile') syncRun(stage);
+        return stage.scan.data;
+      }
+      return stage.scan.setData(data, { transition });
+    }
+
+    function tileSet(t, view, transition) {
+      t.view = view || null;
+      t.nosig.hidden = !!view;
+      t.canvas.style.visibility = view ? '' : 'hidden';
+      t.host.setAttribute('aria-disabled', String(!view));
+      if (view) {
+        stageSet(t, view.data, transition);
+        t.canvas.setAttribute('aria-label', 'Animated ' + HS.moduleInfo(t.module).name.toLowerCase() + ': ' + view.title.toLowerCase());
+      } else {
+        t.why.textContent = table ? reasonFor(table.result, t.module) : 'NO TABLE LOADED';
+      }
+      syncRun(t);
+    }
+
+    function syncTiles() {
+      const m = hero.scan ? hero.scan.data.module : null;
+      for (const t of tiles) t.host.hidden = t.module === m;
+    }
+
+    /* ---- the analysis readout: a terminal over the hero canvas */
+    const ro = { lines: [], raf: 0, timer: 0, t0: 0, end: 0, done: null, error: false, closing: false };
+    const roCursor = document.createElement('span');
+    roCursor.className = 'ro-cursor';
+    const setText = (el, s) => {
+      if (el.textContent !== s) el.textContent = s;
+    };
+
+    function roClear() {
+      if (ro.raf) cancelAnimationFrame(ro.raf);
+      clearTimeout(ro.timer);
+      ro.raf = 0;
+      ro.timer = 0;
+      ro.lines = [];
+      ro.done = null;
+      ro.error = false;
+      ro.closing = false;
+      const el = $('readout');
+      el.hidden = true;
+      el.className = 'ro';
+      el.textContent = '';
+    }
+
+    function roBuild(specs) {
+      const el = $('readout');
+      el.textContent = '';
+      ro.lines = specs.map((spec) => {
+        const line = document.createElement('div');
+        line.className = 'ro-line';
+        line.hidden = true;
+        const item = { spec, el: line, spans: [], glyph: null, cells: [], ok: null, at: 0, dur: 0 };
+        const span = (cls, text) => {
+          const s = document.createElement('span');
+          s.className = cls;
+          line.appendChild(s);
+          item.spans.push({ el: s, text });
+        };
+        if (spec.prompt) span('ro-prompt', spec.prompt);
+        else if (spec.plate) span('ro-plate', spec.plate);
+        else if (spec.meter) {
+          const meter = document.createElement('span');
+          meter.className = 'ro-meter';
+          for (let i = 0; i < 16; i++) {
+            const c = document.createElement('span');
+            c.className = 'ro-cell';
+            meter.appendChild(c);
+            item.cells.push(c);
+          }
+          line.appendChild(meter);
+          item.ok = document.createElement('span');
+          item.ok.className = 'ro-ok';
+          item.ok.textContent = 'OK';
+          item.ok.hidden = true;
+          line.appendChild(item.ok);
+        } else {
+          for (const [text, cls] of spec.parts) {
+            span('ro-' + cls, text);
+            if (cls === 'kind' && spec.glyph !== undefined) {
+              item.glyph = document.createElement('span');
+              item.glyph.className = 'ro-glyph';
+              item.glyph.innerHTML = spec.glyph;
+              line.appendChild(item.glyph);
+            }
+          }
+        }
+        el.appendChild(line);
+        return item;
+      });
+    }
+
+    /** Prompts type at 120 characters a second; detail lines land every 50 ms; the meter fills over 300 ms. About 2 s in all. */
+    function roSchedule() {
+      const typeMs = (l) => (l.spec.prompt.length / 120) * 1000;
+      const prompts = ro.lines.filter((l) => l.spec.prompt);
+      const details = ro.lines.filter((l) => !l.spec.prompt && !l.spec.meter);
+      const fixed = prompts.reduce((a, l) => a + typeMs(l), 0) + 300 + 150 + 150 + 100;
+      const step = Math.max(15, Math.min(50, (2000 - fixed) / Math.max(1, details.length)));
+      let t = 0;
+      for (const l of ro.lines) {
+        l.at = t;
+        if (l.spec.prompt) l.dur = typeMs(l);
+        else if (l.spec.meter) l.dur = 300;
+        else l.dur = 100;
+        t += l.spec.prompt || l.spec.meter ? l.dur : step;
+      }
+      ro.end = t + 150;
+    }
+
+    function decode(text, p) {
+      const lock = Math.floor(text.length * p);
+      let out = text.slice(0, lock);
+      for (let i = lock; i < text.length; i++) {
+        const ch = text.charAt(i);
+        out += /[A-Z0-9]/i.test(ch) ? CHARSET.charAt(Math.floor(Math.random() * CHARSET.length)) : ch;
+      }
+      return out;
+    }
+
+    function roRender(t) {
+      let last = null;
+      for (const l of ro.lines) {
+        const on = t >= l.at;
+        if (l.el.hidden === on) l.el.hidden = !on;
+        if (!on) continue;
+        last = l;
+        const p = l.dur > 0 ? Math.min(1, (t - l.at) / l.dur) : 1;
+        if (l.spec.prompt) {
+          const s = l.spans[0];
+          setText(s.el, p >= 1 ? s.text : s.text.slice(0, Math.floor(((t - l.at) / 1000) * 120)));
+        } else if (l.spec.meter) {
+          const n = Math.min(16, Math.floor(p * 16));
+          l.cells.forEach((c, i) => c.classList.toggle('on', i < n));
+          l.ok.hidden = p < 1;
+        } else {
+          for (const s of l.spans) setText(s.el, p >= 1 ? s.text : decode(s.text, p));
+          if (l.glyph) {
+            const step = Math.min(4, Math.floor((t - l.at) / 30) + 1);
+            l.glyph.style.clipPath = step >= 4 ? '' : 'inset(' + (100 - step * 25) + '% 0 0 0)';
+          }
+        }
+      }
+      if (last && roCursor.parentNode !== last.el) last.el.appendChild(roCursor);
+      const el = $('readout');
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function roFinish() {
+      const done = ro.done;
+      roClear();
+      if (done) done();
+    }
+
+    /** The layer closes in 3 steps over 150 ms. */
+    function roClose() {
+      if (ro.closing) return;
+      ro.closing = true;
+      if (ro.raf) cancelAnimationFrame(ro.raf);
+      ro.raf = 0;
+      if (reduced()) {
+        roFinish();
+        return;
+      }
+      $('readout').classList.add('closing');
+      ro.timer = setTimeout(roFinish, 160);
+    }
+
+    function roRun(specs, done) {
+      roClear();
+      roBuild(specs);
+      ro.done = done;
+      $('readout').hidden = false;
+      // The view under the readout belongs to the old table: hide it, so the closing layer reveals a dark screen. showInHero shows the canvas again.
+      hero.screen.classList.add('pending');
+      if (reduced()) {
+        roRender(Infinity);
+        ro.timer = setTimeout(roFinish, 600);
+        return;
+      }
+      roSchedule();
+      ro.t0 = performance.now();
+      const frame = (now) => {
+        ro.raf = 0;
+        const t = Math.max(0, now - ro.t0);
+        roRender(t);
+        if (t >= ro.end) roClose();
+        else ro.raf = requestAnimationFrame(frame);
+      };
+      ro.raf = requestAnimationFrame(frame);
+    }
+
+    /** A click or Escape skips to the end. */
+    function roSkip() {
+      if ($('readout').hidden || ro.error || ro.closing) return;
+      if (ro.raf) cancelAnimationFrame(ro.raf);
+      ro.raf = 0;
+      clearTimeout(ro.timer);
+      roRender(Infinity);
+      roClose();
+    }
+
+    /** An error stays on an inverted plate until the next click, drop or sample. */
+    function roError(name, message) {
+      // A readout still running belongs to the table on show: boot it before the plate covers it.
+      const pending = ro.error ? null : ro.done;
+      roClear();
+      if (pending) pending();
+      const specs = [];
+      if (name) specs.push({ prompt: fit('> LOAD ' + String(name).toUpperCase(), 40) });
+      specs.push({ prompt: '> ERROR' });
+      specs.push({ plate: String(message).toUpperCase() });
+      roBuild(specs);
+      ro.error = true;
+      $('readout').hidden = false;
+      roRender(Infinity);
+    }
+
+    function fail(name, message) {
+      setStatus('error', message);
+      roError(name, message);
+    }
+
+    /* ---- the page wears the scheme */
+    const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+    const mix = (a, b, t) => 'rgb(' + hex(a).map((v, k) => Math.round(v + (hex(b)[k] - v) * t)).join(',') + ')';
+    const alpha = (a, t) => 'rgba(' + hex(a).join(',') + ',' + t + ')';
+    function wearScheme(th) {
+      const s = document.documentElement.style;
+      s.setProperty('--void', th.background);
+      s.setProperty('--void-90', alpha(th.background, 0.9));
+      s.setProperty('--panel', mix(th.background, th.back, 0.12));
+      s.setProperty('--rule', mix(th.background, th.back, 0.5));
+      s.setProperty('--dim', th.back);
+      s.setProperty('--ice', th.front);
+      s.setProperty('--label', th.label);
+      s.setProperty('--bright', th.scan);
+      s.setProperty('color-scheme', th.lit ? 'dark' : 'light');
+      $('scheme-code').textContent = th.name + ' / schema v1';
+    }
+
+    /* ---- the hero: tab, code, footer captions, radar legend and the view's notes */
+    function setHeroChrome(title, code, view) {
+      const info = HS.moduleInfo(heroModule());
+      const name = String(title || info.title);
+      $('hero-title').textContent = name.slice(0, 24);
+      $('hero-code').textContent = code || info.code;
+      hero.canvas.setAttribute('aria-label', 'Animated ' + info.name.toLowerCase() + ': ' + name.toLowerCase());
+      const legend = legendOf(view);
+      $('hero-legend').hidden = !legend.length;
+      $('hero-legend').innerHTML = legend.map((e) => '<span>' + SHAPE_SVG[e.shape] + esc(e.name) + '</span>').join('');
+      const notes = view ? (view.notes || []).filter((n) => !(view.module === 'radar' && isLegendNote(n))) : [];
+      $('hero-notes').innerHTML = notes.map((n) => '<span class="chip">' + esc(n) + '</span>').join('');
+    }
+
+    function flagsOf(d) {
+      if (d.module === 'radar') return d.contacts.filter((c) => c.label !== null && c.label !== undefined);
+      if (d.module === 'volume') return d.points.filter((p) => p.label !== null && p.label !== undefined);
+      return d.markers;
+    }
+
+    function updateReadings() {
+      const d = hero.scan.data;
+      const flags = flagsOf(d).length;
+      let readings;
+      if (d.module === 'radar') readings = [[d.contacts.length, 'contacts'], [d.rings, 'rings'], [flags, 'flags']];
+      else if (d.module === 'volume') readings = [[d.points.length, 'points'], [d.grid, 'grid'], [flags, 'flags']];
+      else readings = [[d.rows, 'rows'], [d.cols, 'cols'], [flags, 'flags']];
+      $('readings').innerHTML = readings.map(([v, k]) => '<span><span class="big">' + esc(v) + '</span> <span class="small chrome">' + k + '</span></span>').join('');
+    }
+
+    function pressViews() {
+      const m = heroSource && heroSource.type === 'view' ? heroSource.module : null;
+      for (const b of document.querySelectorAll('#map-rows .maprow, #view-buttons button')) b.setAttribute('aria-pressed', String(b.dataset.module === m));
+      const hm = heroModule();
+      for (const b of $('module-buttons').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.module === hm));
+    }
+
+    function heroChanged() {
+      if (!hero.scan) return;
+      if (typeof HS.scanCaption === 'function') {
+        const cap = HS.scanCaption(hero.scan.data);
+        $('cap-primary').textContent = cap.primary;
+        $('cap-secondary').textContent = cap.secondary || '';
+        $('cap-secondary-box').hidden = !cap.secondary;
+        $('cap-axes').textContent = cap.axes;
+      }
+      updateReadings();
+      if (!$('svg-panel').hidden) renderSVG();
+      syncTiles();
+      pressViews();
+    }
+
+    function stopLive() {
+      if (liveTimer) clearInterval(liveTimer);
+      liveTimer = 0;
+      $('live-flag').hidden = true;
+    }
+
+    /** Put a view of the loaded table on the hero. */
+    function showInHero(module, transition) {
+      const view = table && table.views.get(module);
+      if (!view) return;
+      stopLive();
+      heroSource = { type: 'view', module };
+      stageSet(hero, view.data, transition);
+      hero.screen.classList.remove('pending');
+      if (moduleId !== module) {
+        moduleId = module;
+        buildDataButtons(module);
+      }
+      pressOnly($('data-buttons'), null);
+      setHeroChrome(view.title, view.code, view);
+      $('data-json').value = formatData(view.data);
+      $('data-hint').innerHTML = HINTS[module];
+      $('spin').hidden = module !== 'volume';
+      heroChanged();
+    }
+
+    /* ---- the loaded table: source line, readings, MAPPING, COLUMNS and the console's view buttons */
+    function typeSource(text) {
+      const el = $('source-line');
+      if (srcRaf) cancelAnimationFrame(srcRaf);
+      srcRaf = 0;
+      el.classList.remove('settled');
+      if (reduced()) {
+        el.textContent = text;
+        el.classList.add('settled');
+        return;
+      }
+      const t0 = performance.now();
+      const step = (now) => {
+        const n = Math.min(text.length, Math.max(0, Math.floor(((now - t0) / 1000) * 60)));
+        el.textContent = text.slice(0, n);
+        if (n < text.length) srcRaf = requestAnimationFrame(step);
+        else {
+          srcRaf = 0;
+          el.classList.add('settled');
+        }
+      };
+      srcRaf = requestAnimationFrame(step);
+    }
+
+    const countOf = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+    function sourceText(r, meta) {
+      const name = String(meta.name).toUpperCase();
+      const views = countOf(r.views.length, 'VIEW', 'VIEWS');
+      return r.columns.length ? name + ' / ' + countOf(r.rows, 'ROW', 'ROWS') + ' / ' + countOf(r.columns.length, 'COLUMN', 'COLUMNS') + ' / ' + views : name + ' / V1 DATASET / ' + views;
+    }
+
+    function renderMapping() {
+      const r = table.result;
+      $('mapping-code').textContent = countOf(r.views.length, 'view', 'views');
+      const rows = $('map-rows');
+      rows.textContent = '';
+      for (const v of r.views) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'maprow';
+        b.dataset.module = v.module;
+        b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = '<span class="tab">' + esc(HS.moduleInfo(v.module).code) + '</span><span class="m-title">' + esc(v.title) + '</span><span class="leader" aria-hidden="true"></span><span class="m-map">' + esc(mapText(v)) + '</span>';
+        b.addEventListener('click', () => {
+          stopTour();
+          showInHero(v.module, 'redraw');
+        });
+        rows.appendChild(b);
+      }
+      $('map-notes').innerHTML = tableNotes(r).map((n) => '<p class="note">' + esc(n) + '</p>').join('');
+      $('map-lost').innerHTML = ORDER.filter((m) => !table.views.has(m)).map((m) => {
+        const info = HS.moduleInfo(m);
+        return '<div class="lost"><span class="tab">' + esc(info.code) + '</span><span>' + esc(info.title) + '</span><span class="leader" aria-hidden="true"></span><span>NO SIGNAL: ' + esc(reasonFor(r, m)) + '</span></div>';
+      }).join('');
+    }
+
+    function renderColumns() {
+      const r = table.result;
+      const row = (c, unused) => {
+        const mods = table.use.get(c.name).map(shortCode).join(' ');
+        const why = unused && typeof c.reason === 'string' && c.reason ? ' / ' + c.reason.toUpperCase() : '';
+        return '<div class="colrow' + (unused ? ' unused' : '') + '"><span class="c-name">' + esc(c.name) + '</span><span class="leader" aria-hidden="true"></span><span class="c-kind chrome">' + esc(kindTag(c)) + '</span><span class="c-sum">' + esc(summaryOf(c) + why) + '</span><span class="c-glyph">' + (table.glyphs.get(c.name) || '') + '</span>' + (mods ? '<span class="c-mods chrome">' + esc(mods) + '</span>' : '') + '</div>';
+      };
+      const used = r.columns.filter((c) => table.use.get(c.name).length);
+      const unused = r.columns.filter((c) => !table.use.get(c.name).length);
+      let html = used.map((c) => row(c, false)).join('');
+      if (unused.length) html += '<div class="skip-rule chrome">Skipped</div>' + unused.map((c) => row(c, true)).join('');
+      if (!r.columns.length) html = '<p class="note">A V1 DATASET HAS NO COLUMNS TO PROFILE.</p>';
+      $('col-rows').innerHTML = html;
+      const nums = r.columns.filter((c) => c.kind === 'number');
+      const pick = $('measure');
+      pick.innerHTML = nums.map((c) => '<option value="' + esc(c.name) + '"' + (c.name === r.measure ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('');
+      pick.disabled = nums.length < 2;
+      pick.hidden = !nums.length;
+      $('measure-label').hidden = !nums.length;
+    }
+
+    function renderViewButtons() {
+      const box = $('view-buttons');
+      box.textContent = '';
+      for (const v of table.result.views) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.module = v.module;
+        b.textContent = HS.moduleInfo(v.module).name;
+        b.title = v.title;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => showInHero(v.module, 'redraw'));
+        box.appendChild(b);
+      }
+    }
+
+    function renderTable() {
+      const r = table.result;
+      $('table-panels').hidden = false;
+      $('views-group').hidden = false;
+      typeSource(sourceText(r, table.meta));
+      const nums = r.columns.length ? [[r.rows, 'rows'], [r.columns.length, 'columns']] : [];
+      nums.push([r.views.length, r.views.length === 1 ? 'view' : 'views']);
+      $('table-readings').innerHTML = nums.map(([v, k]) => '<span><span class="big">' + esc(v) + '</span> <span class="small chrome">' + k + '</span></span>').join('');
+      renderMapping();
+      renderColumns();
+      renderViewButtons();
+      for (const b of document.querySelectorAll('[data-sample]')) b.setAttribute('aria-pressed', String(b.dataset.sample === table.meta.sample));
+    }
+
+    /* ---- boot cascade: the hero, then each tile in mapping order, 120 ms apart */
+    function clearCascade() {
+      for (const id of cascadeTimers) clearTimeout(id);
+      cascadeTimers = [];
+    }
+
+    function bootCascade(module, transition) {
+      clearCascade();
+      if (!table || !table.views.has(module)) return;
+      showInHero(module, transition);
+      const gap = reduced() ? 0 : 120;
+      let k = 0;
+      for (const t of tiles) if (!table.views.has(t.module)) tileSet(t, null, 'none');
+      for (const v of table.result.views) {
+        const t = tileOf(v.module);
+        if (v.module === module) {
+          tileSet(t, v, 'none');
+          continue;
+        }
+        k++;
+        if (!gap) tileSet(t, v, transition);
+        else cascadeTimers.push(setTimeout(() => tileSet(t, v, transition), gap * k));
+      }
+      // The last beam finishes writing about 1.6 s after its screen powers on; the tour waits 4 s more.
+      cascadeTimers.push(setTimeout(() => scheduleTour(4000), gap * k + (reduced() ? 0 : 1600)));
+    }
+
+    /* ---- tour: every 7 s the hero takes the next view, in module order */
+    function setTourFlag() {
+      $('tour-flag').hidden = !tourOn;
+      $('tour').setAttribute('aria-pressed', String(tourOn));
+    }
+    function scheduleTour(delay) {
+      clearTimeout(tourTimer);
+      tourTimer = 0;
+      if (tourOn && table && mode === 'showcase') tourTimer = setTimeout(tourStep, delay);
+    }
+    function tourStep() {
+      tourTimer = 0;
+      if (!tourOn || !table) return;
+      const avail = ORDER.filter((m) => table.views.has(m));
+      // An error plate holds the tour; it moves on once the plate is cleared.
+      if (avail.length > 1 && !ro.error) showInHero(avail[(avail.indexOf(heroModule()) + 1) % avail.length], 'redraw');
+      tourTimer = setTimeout(tourStep, 7000);
+    }
+    function startTour() {
+      tourOn = true;
+      setTourFlag();
+      scheduleTour(4000);
+    }
+    function stopTour() {
+      tourOn = false;
+      clearTimeout(tourTimer);
+      tourTimer = 0;
+      setTourFlag();
+    }
+
+    /* ---- loading: a file, a sample, a paste or the editor */
+    function summaryText(r) {
+      return r.columns.length ? countOf(r.rows, 'row', 'rows') + ', ' + countOf(r.columns.length, 'column', 'columns') + ', ' + countOf(r.views.length, 'view', 'views') + '.' : countOf(r.views.length, 'view', 'views') + ' from a v1 dataset.';
+    }
+
+    function loadText(text, meta, opts) {
+      ++loadSeq;
+      if (!canMap) {
+        fail(meta.name, 'This build of holo-scan.iife.js has no auto-mapper, so tables cannot be read here.');
+        return false;
+      }
+      if (meta.bytes > MAX_BYTES) {
+        fail(meta.name, 'FILE TOO LARGE: ' + (meta.bytes / MB).toFixed(1) + ' MB. THE LIMIT IS 5 MB.');
+        return false;
+      }
+      let result;
+      try {
+        result = HS.autoScan(text, { name: meta.name, measure: opts.measure });
+      } catch (error) {
+        fail(meta.name, error && error.message ? error.message : String(error));
+        return false;
+      }
+      if (!result || !Array.isArray(result.views) || !result.views.length) {
+        fail(meta.name, 'The mapper found nothing to draw in this table.');
+        return false;
+      }
+      // Only a table that maps replaces the one on show; a failed load leaves its readout, boot cascade and tour running.
+      roClear();
+      clearCascade();
+      clearTimeout(tourTimer);
+      tourTimer = 0;
+      const mine = { result, meta, text, use: columnUse(result), glyphs: buildGlyphs(result, text), views: new Map(result.views.map((v) => [v.module, v])) };
+      table = mine;
+      renderTable();
+      const best = result.views[0].module;
+      setStatus('info', 'Loaded ' + meta.name + ': ' + summaryText(result) + ' Showing the ' + HS.moduleInfo(best).name.toLowerCase() + '.');
+      const go = () => {
+        if (table === mine) bootCascade(best, BOOT);
+      };
+      if (opts.animate) roRun(readoutLines(result, meta, table.use, table.glyphs), go);
+      else go();
+      return true;
+    }
+
+    const TEXT_FILE = /\.(csv|tsv|txt|json)$/i;
+    function readFile(file) {
+      if (!file) return;
+      if (!canMap) {
+        fail(file.name, 'This build of holo-scan.iife.js has no auto-mapper, so files cannot be read here.');
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        fail(file.name, 'FILE TOO LARGE: ' + (file.size / MB).toFixed(1) + ' MB. THE LIMIT IS 5 MB.');
+        return;
+      }
+      if (!TEXT_FILE.test(file.name) && !/^text\/|json/.test(file.type || '')) {
+        fail(file.name, 'This is not a CSV, TSV or JSON file. Use a .csv, .tsv, .txt or .json file.');
+        return;
+      }
+      const seq = ++loadSeq;
+      // UTF-8, or UTF-16 when the file starts with a byte order mark (Excel saves Unicode Text that way).
+      const decode = (buf) => {
+        const b = new Uint8Array(buf);
+        return new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : b[0] === 0xfe && b[1] === 0xff ? 'utf-16be' : 'utf-8').decode(b);
+      };
+      const read = typeof file.arrayBuffer === 'function' && typeof TextDecoder === 'function' ? file.arrayBuffer().then(decode) : typeof file.text === 'function' ? file.text() : new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result));
+        r.onerror = () => reject(r.error);
+        r.readAsText(file);
+      });
+      read.then(
+        (text) => {
+          if (seq !== loadSeq) return;
+          // A NUL never appears in a text table: this is an image or other binary file with a text name.
+          if (text.indexOf('\u0000') >= 0) fail(file.name, 'This file is not text, so it holds no table. Use a CSV, TSV or JSON file.');
+          else loadText(text, { name: file.name, bytes: file.size, sample: null }, { animate: true });
+        },
+        (error) => {
+          if (seq === loadSeq) fail(file.name, 'Could not read the file: ' + (error && error.message ? error.message : 'unknown error') + '.');
+        },
+      );
+    }
+
+    /** The bundled samples: inline in the single-file demo, beside the page otherwise. */
+    function sampleText(id) {
+      const inline = document.getElementById('sample-' + id);
+      if (inline && inline.textContent.trim()) return Promise.resolve(inline.textContent);
+      if (typeof window.fetch !== 'function') return Promise.reject(new Error('this browser cannot fetch it'));
+      return window.fetch(SAMPLE_FILES[id]).then((res) => {
+        if (!res.ok) throw new Error('the server answered ' + res.status);
+        return res.text();
+      });
+    }
+
+    function loadSample(id, animate) {
+      const name = SAMPLE_FILES[id].split('/').pop();
+      const seq = ++loadSeq;
+      return sampleText(id).then(
+        (text) => (seq === loadSeq ? loadText(text, { name, bytes: byteLength(text), sample: id }, { animate }) : false),
+        (error) => {
+          if (seq === loadSeq) fail(name, 'Could not load ' + name + ': ' + (error && error.message ? error.message : 'unknown error') + '.');
+          return false;
+        },
+      );
+    }
+
+    function loadPasted(text, name) {
+      return loadText(text, { name, bytes: byteLength(text), sample: null }, { animate: true });
+    }
+
+    /* ---- console: modules, presets and the live feed */
+    function liveData(module, t) {
+      if (module === 'terrain' || module === 'contour') {
+        const data = {
+          version: 1, module, name: 'Live feed',
+          source: {
+            type: 'peaks', rows: 22, cols: 41, ripple: 0.018, phase: t * 0.9,
+            peaks: [
+              { x: 0.5 + 0.28 * Math.sin(t * 0.7), y: 0.45 + 0.25 * Math.cos(t * 0.5), height: 1, spreadX: 0.012, spreadY: 0.04 },
+              { x: 0.5 + 0.3 * Math.cos(t * 0.45 + 1), y: 0.55 + 0.22 * Math.sin(t * 0.8), height: 0.6 + 0.3 * Math.sin(t), spreadX: 0.02, spreadY: 0.05 },
+            ],
+          },
+          domain: [0, 1.15], labelScale: 100, decimals: 0,
+          markers: { auto: 2, label: 'TRK-{letter} {value}' },
+        };
+        if (module === 'contour') Object.assign(data, { levels: 8, majorEvery: 4 });
+        return data;
+      }
+      if (module === 'bars') {
+        const hot = [{ r: 2 + 2 * Math.sin(t * 0.4), c: 6 + 4 * Math.cos(t * 0.3), a: 70 }, { r: 5 + 1.5 * Math.cos(t * 0.5), c: 3 + 2 * Math.sin(t * 0.6), a: 45 }];
+        const heights = Array.from({ length: 8 }, (_, r) => Array.from({ length: 12 }, (_c, c) => {
+          let v = 16 + 8 * Math.sin(r * 1.3 + c * 0.7 + t);
+          for (const h of hot) v += h.a * Math.exp(-((r - h.r) ** 2 + (c - h.c) ** 2) / 3.2);
+          return Math.round(Math.max(0, Math.min(100, v)));
+        }));
+        return { version: 1, module, name: 'Live load', heights, domain: [0, 100], decimals: 0, markers: { auto: 2, label: 'D-{letter} {value} MW' } };
+      }
+      if (module === 'radar') {
+        return {
+          version: 1, module, name: 'Live track', range: 2, unit: 'KM', sweep: 40,
+          contacts: [
+            { id: 'T1', bearing: 40 + 25 * Math.sin(t * 0.25), range: 1.3 + 0.4 * Math.cos(t * 0.2), kind: 'target', label: '{id} {range} KM' },
+            { id: 'T2', bearing: 300 + 15 * Math.cos(t * 0.3), range: 0.9 + 0.3 * Math.sin(t * 0.35), kind: 'target', label: '{id} BRG {bearing}' },
+            { id: 'F1', bearing: 190 + 10 * Math.sin(t * 0.4), range: 0.6, kind: 'friend' },
+            { id: 'U1', bearing: 100 + 8 * t % 360, range: 1.7, kind: 'unknown', label: '{id} UNKNOWN' },
+            { id: 'C1', bearing: 140, range: 1.1 + 0.1 * Math.sin(t) },
+            { id: 'C2', bearing: 255, range: 1.55 },
+          ],
+          sectors: [{ from: 290, to: 335 }],
+        };
+      }
+      return {
+        version: 1, module: 'volume', name: 'Live clusters', labelScale: 100, decimals: 0,
+        source: {
+          type: 'clusters', seed: 7, count: 140,
+          clusters: [
+            { x: 0.5 + 0.25 * Math.sin(t * 0.3), y: 0.5 + 0.25 * Math.cos(t * 0.3), z: 0.7, spread: 0.08 },
+            { x: 0.3, y: 0.35 + 0.15 * Math.sin(t * 0.5), z: 0.3 + 0.15 * Math.cos(t * 0.4), spread: 0.1 },
+            { x: 0.72, y: 0.7, z: 0.35 + 0.2 * Math.sin(t * 0.35), spread: 0.07 },
+          ],
+        },
+        markers: { auto: 2, label: 'CL-{letter} {value}' },
+      };
+    }
+
+    function buildDataButtons(id) {
+      const box = $('data-buttons');
+      box.textContent = '';
+      for (const preset of HS.presetsFor(id).concat([{ id: 'live', label: 'Live feed' }])) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'data-' + preset.id;
+        b.textContent = preset.label;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => choose(preset.id, b));
+        box.appendChild(b);
+      }
+    }
+
+    function choose(id, button, transition) {
+      stopLive();
+      pressOnly($('data-buttons'), button);
+      if (id === 'live') {
+        liveT = 0;
+        heroSource = { type: 'live' };
+        const data = liveData(moduleId, liveT);
+        stageSet(hero, data, 'redraw');
+        setHeroChrome('Live feed', 'TRK-02', null);
+        $('live-flag').hidden = false;
+        $('data-json').value = formatData(data);
+        liveTimer = setInterval(() => {
+          liveT += 1.6;
+          const next = liveData(moduleId, liveT);
+          stageSet(hero, next, 'auto');
+          $('data-json').value = formatData(next);
+          heroChanged();
+        }, 1600);
+      } else {
+        const preset = HS.presetById(id);
+        heroSource = { type: 'preset', id };
+        stageSet(hero, preset.data, transition || 'redraw');
+        setHeroChrome(preset.title, preset.code, null);
+        $('data-json').value = formatData(preset.data);
+      }
+      hero.screen.classList.remove('pending');
+      editorStatus('info', '');
+      heroChanged();
+    }
+
+    function chooseModule(id, transition) {
+      moduleId = id;
+      $('data-hint').innerHTML = HINTS[id];
+      $('spin').hidden = id !== 'volume';
+      buildDataButtons(id);
+      choose(HS.presetsFor(id)[0].id, $('data-buttons').querySelector('button'), transition);
+    }
+
+    function renderSnippet() {
+      const crt = HS.CRT_PRESETS ? " crt: '" + crtId + "'," : '';
+      $('snippet').textContent = "import { createScan } from './holo-scan.mjs';\n\n" +
+        'const scan = createScan(canvas, {\n' +
+        "  data, theme: '" + themeId + "'," + crt + ' autoStart: false,\n  width: 640, height: 380,\n});\n' +
+        'const texture = new THREE.CanvasTexture(canvas);\n\n' +
+        '// every frame\nscan.update(dt);\ntexture.needsUpdate = true;\n\n' +
+        '// same module and shape blends in;\n// anything else draws in again\nscan.setData(nextData);';
+    }
+
+    function renderSVG() {
+      if (!hero.scan) return;
+      const z = hero.size || { wl: 640, hl: 380 };
+      const geo = HS.layoutScan(hero.scan.data, { width: Math.max(320, z.wl), height: Math.max(190, z.hl) });
+      $('svg-out').innerHTML = HS.artToSVG(HS.scanArt(geo), themeId);
+    }
+
+    function setCrt(id) {
+      crtId = id;
+      for (const b of document.querySelectorAll('[data-crt]')) b.setAttribute('aria-pressed', String(b.dataset.crt === id));
+      for (const s of running()) if (typeof s.scan.setCrt === 'function') s.scan.setCrt(crtValue());
+      renderSnippet();
+    }
+
+    function setMode(next) {
+      mode = capture ? 'showcase' : next;
+      page.dataset.mode = mode;
+      $('mode-showcase').setAttribute('aria-pressed', String(mode === 'showcase'));
+      $('mode-console').setAttribute('aria-pressed', String(mode === 'console'));
+      // Keep the DOM order the visual order: the table panels sit above the controls in showcase, at the end in console.
+      if (mode === 'showcase') page.insertBefore($('table-panels'), $('controls'));
+      else page.appendChild($('table-panels'));
+      if (mode === 'console') stopTour();
+      else {
+        stopLive();
+        if (table && (!heroSource || heroSource.type !== 'view')) showInHero(table.views.has(heroModule()) ? heroModule() : table.result.views[0].module, 'redraw');
+      }
+      for (const s of stages()) fitStage(s);
+    }
+
+    /* ---- controls */
+    for (const m of HS.SCAN_MODULES) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'module-' + m.id;
+      b.dataset.module = m.id;
+      b.textContent = m.name;
+      b.title = m.note;
+      b.setAttribute('aria-pressed', String(m.id === moduleId));
+      b.addEventListener('click', () => chooseModule(m.id));
+      $('module-buttons').appendChild(b);
+    }
+
+    for (const id of Object.keys(HS.SCAN_THEMES)) {
+      const th = HS.SCAN_THEMES[id];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'theme-' + id;
+      b.dataset.themeId = id;
+      b.innerHTML = '<span class="swatch" aria-hidden="true" style="background:' + th.front + ';color:' + th.scan + '"></span>' + esc(SCHEME_LABELS[id] || th.name);
+      b.setAttribute('aria-pressed', String(id === themeId));
+      b.addEventListener('click', () => {
+        themeId = id;
+        for (const s of running()) s.scan.setTheme(id);
+        wearScheme(th);
+        pressOnly($('theme-buttons'), b);
+        renderSnippet();
+        if (!$('svg-panel').hidden) renderSVG();
+      });
+      $('theme-buttons').appendChild(b);
+    }
+
+    for (const b of document.querySelectorAll('[data-scan]')) {
+      b.addEventListener('click', () => {
+        scanMode = b.dataset.scan;
+        for (const s of running()) s.scan.setScan({ mode: scanMode });
+        pressOnly(b.parentElement, b);
+      });
+    }
+    for (const b of document.querySelectorAll('[data-crt]')) b.addEventListener('click', () => setCrt(b.dataset.crt));
+
+    $('replay').addEventListener('click', () => {
+      if (mode === 'showcase' && table && heroSource && heroSource.type === 'view') bootCascade(heroSource.module, BOOT);
+      else if (hero.scan) hero.scan.replay();
+    });
+    $('glow').addEventListener('click', () => {
+      glowOn = !glowOn;
+      $('glow').setAttribute('aria-pressed', String(glowOn));
+      for (const s of running()) s.scan.setGlow(glowOn);
+    });
+    $('spin').addEventListener('click', () => {
+      spinning = !spinning;
+      $('spin').setAttribute('aria-pressed', String(spinning));
+      if (hero.scan) hero.scan.setSpin(spinning ? 12 : 0);
+    });
+    $('tour').addEventListener('click', () => {
+      if (tourOn) stopTour();
+      else startTour();
+    });
+    $('svg-toggle').addEventListener('click', () => {
+      const show = $('svg-panel').hidden;
+      $('svg-panel').hidden = !show;
+      $('svg-toggle').setAttribute('aria-pressed', String(show));
+      if (show) renderSVG();
+    });
+    $('mode-showcase').addEventListener('click', () => setMode('showcase'));
+    $('mode-console').addEventListener('click', () => setMode('console'));
+    $('fullscreen').addEventListener('click', () => {
+      try {
+        const p = document.fullscreenElement ? document.exitFullscreen() : hero.host.requestFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(() => undefined);
+      } catch (_e) {
+        // Fullscreen is not allowed here; the stage stays as it is.
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      $('fullscreen').setAttribute('aria-pressed', String(document.fullscreenElement === hero.host));
+      // Twice: the chrome's height follows --k, which the first fit sets.
+      fitStage(hero);
+      requestAnimationFrame(() => fitStage(hero));
+    });
+
+    // Any click on a tile, the stage or a control stops the tour (TOUR itself toggles it).
+    $('controls').addEventListener('click', (e) => {
+      const hit = e.target instanceof Element ? e.target.closest('button, select') : null;
+      if (hit && hit.id !== 'tour') stopTour();
+    });
+    hero.host.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element && e.target.closest('#fullscreen'))) stopTour();
+    });
+    for (const t of tiles) {
+      t.host.addEventListener('click', () => {
+        if (!t.view) {
+          setStatus('info', 'No ' + HS.moduleInfo(t.module).name.toLowerCase() + ' view: ' + t.why.textContent.toLowerCase() + '.');
+          return;
+        }
+        stopTour();
+        showInHero(t.module, 'redraw');
+      });
+    }
+    $('measure').addEventListener('change', () => {
+      if (!table || $('measure').value === table.result.measure) return;
+      stopTour();
+      loadText(table.text, table.meta, { animate: false, measure: $('measure').value });
+    });
+
+    /* ---- the data editor: Apply takes v1 data, JSON records or CSV text; a pasted table is mapped at once */
+    $('apply').addEventListener('click', () => {
+      const text = $('data-json').value;
+      const lead = text.trim().charAt(0);
+      if (lead !== '{' && lead !== '[' && looksLikeTable(text)) {
+        if (loadPasted(text, 'editor.csv')) editorStatus('info', 'Mapped the table.');
+        return;
+      }
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (error) {
+        editorStatus('error', 'Not valid JSON: ' + error.message);
+        return;
+      }
+      const dataset = isRecord(data) && ['module', 'heights', 'source', 'contacts', 'points'].some((k) => k in data);
+      if (!dataset) {
+        if (loadPasted(text, 'editor.json')) editorStatus('info', 'Mapped the records as a table.');
+        return;
+      }
+      try {
+        stopLive();
+        const d = stageSet(hero, data, 'auto');
+        heroSource = { type: 'custom' };
+        hero.screen.classList.remove('pending');
+        if (d.module !== moduleId) {
+          moduleId = d.module;
+          buildDataButtons(d.module);
+          $('data-hint').innerHTML = HINTS[d.module];
+          $('spin').hidden = d.module !== 'volume';
+        }
+        pressOnly($('data-buttons'), null);
+        setHeroChrome(d.name.toUpperCase().slice(0, 24), HS.moduleInfo(d.module).code, null);
+        editorStatus('info', 'Applied ' + HS.moduleInfo(d.module).name + ' data.');
+        heroChanged();
+      } catch (error) {
+        editorStatus('error', error.message);
+      }
+    });
+    $('reset').addEventListener('click', () => {
+      if (heroSource && heroSource.type === 'view' && table && table.views.has(heroSource.module)) showInHero(heroSource.module, 'redraw');
+      else chooseModule(moduleId);
+      editorStatus('info', '');
+    });
+    $('data-json').addEventListener('paste', (e) => {
+      const text = e.clipboardData ? e.clipboardData.getData('text') : '';
+      if (!canMap || !text || !looksLikeTable(text)) return;
+      e.preventDefault();
+      if (loadPasted(text, 'pasted.csv')) editorStatus('info', 'Mapped the pasted table.');
+    });
+    document.addEventListener('paste', (e) => {
+      if (e.defaultPrevented || !canMap) return;
+      if (e.target instanceof Element && e.target.closest('textarea, input, select, [contenteditable]')) return;
+      const text = e.clipboardData ? e.clipboardData.getData('text') : '';
+      if (!text || !looksLikeTable(text)) return;
+      e.preventDefault();
+      loadPasted(text, 'pasted.csv');
+    });
+
+    /* ---- input bar, drag and drop */
+    $('choose-file').addEventListener('click', () => $('file-input').click());
+    $('file-input').addEventListener('change', () => {
+      const input = $('file-input');
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (file) readFile(file);
+    });
+    for (const b of document.querySelectorAll('[data-sample]')) b.addEventListener('click', () => loadSample(b.dataset.sample, true));
+
+    const hasFiles = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0;
+    const overlay = $('drop-overlay');
+    let lastDrag = 0;
+    window.addEventListener('dragenter', (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      lastDrag = performance.now();
+      dragDepth++;
+      if (canMap) overlay.hidden = false;
+    });
+    window.addEventListener('dragover', (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      lastDrag = performance.now();
+      e.dataTransfer.dropEffect = canMap ? 'copy' : 'none';
+    });
+    window.addEventListener('dragleave', (e) => {
+      if (!hasFiles(e)) return;
+      const out = e.relatedTarget === null && (e.clientX <= 0 || e.clientY <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight);
+      dragDepth = out ? 0 : Math.max(0, dragDepth - 1);
+      if (!dragDepth) overlay.hidden = true;
+    });
+    // dragover repeats while a drag is live; a mouse move well after the last one means the drag ended unseen.
+    window.addEventListener('mousemove', () => {
+      if (overlay.hidden || performance.now() - lastDrag < 400) return;
+      dragDepth = 0;
+      overlay.hidden = true;
+    });
+    window.addEventListener('drop', (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      dragDepth = 0;
+      overlay.hidden = true;
+      if (ro.error) roClear();
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) readFile(file);
+    });
+
+    // A click anywhere clears an error plate; a click on a running readout skips to its end.
+    document.addEventListener('click', () => {
+      if (ro.error) roClear();
+    }, true);
+    $('readout').addEventListener('click', (e) => {
+      e.stopPropagation();
+      roSkip();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!overlay.hidden) {
+        dragDepth = 0;
+        overlay.hidden = true;
+      }
+      if (ro.error) roClear();
+      else roSkip();
+    });
+
+    /* ---- sizing and the tiles' renderers: stop a tile while it is off screen */
+    // Only a change of width refits: the height of a box follows its screen, so reacting to it could loop.
+    const sizer = typeof ResizeObserver === 'function' ? new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const s = stages().find((x) => x.box === e.target);
+        if (!s || s.boxW === e.contentRect.width) continue;
+        s.boxW = e.contentRect.width;
+        fitStage(s);
+      }
+    }) : null;
+    if (sizer) for (const s of stages()) sizer.observe(s.box);
+    window.addEventListener('resize', () => {
+      for (const s of stages()) fitStage(s);
+      if (!$('svg-panel').hidden) renderSVG();
+    });
+    const watcher = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const t = tiles.find((x) => x.host === e.target);
+        if (t) {
+          t.visible = e.isIntersecting;
+          syncRun(t);
+        }
+      }
+    }) : null;
+    for (const t of tiles) {
+      if (watcher) watcher.observe(t.host);
+      else t.visible = true;
+    }
+
+    /* ---- start: showcase, the listings sample with its readout already finished, then the boot cascade */
+    function fallbackPreset() {
+      if (!heroSource) chooseModule('terrain', 'none');
+      for (const t of tiles) if (!t.view) tileSet(t, null, 'none');
+    }
+
+    if (capture) {
+      page.dataset.capture = capture.kind;
+      for (const el of [document.documentElement, document.body]) {
+        el.style.width = capture.w + 'px';
+        el.style.height = capture.h + 'px';
+        el.style.overflow = 'hidden';
+      }
+      document.body.style.margin = '0';
+      document.body.style.padding = '16px';
+    }
+    if (reduced()) $('motion-flag').hidden = false;
+    $('data-hint').innerHTML = HINTS[moduleId];
+    buildDataButtons(moduleId);
+    setMode('showcase');
+    setCrt(capture ? 'arcade' : 'subtle');
+    tourOn = capture ? true : !reduced();
+    setTourFlag();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        for (const s of running()) s.scan.render();
+      });
+    }
+    if (!canMap) {
+      $('dropzone').setAttribute('aria-disabled', 'true');
+      for (const b of $('dropzone').querySelectorAll('button')) b.disabled = true;
+      fallbackPreset();
+      setStatus('error', 'This build of holo-scan.iife.js has no auto-mapper (HoloScan.autoScan), so the input bar is off. Console mode still has every module and preset.');
+    } else {
+      loadSample('listings', false).then((ok) => {
+        if (!ok) fallbackPreset();
+      });
+    }
+  })();
+</script>
+</body>
+</html>
